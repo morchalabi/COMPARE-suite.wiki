@@ -1,1 +1,1 @@
-Welcome to COMPA<span style="font-size:4;">R!</span>E wiki!
+Welcome to COMPA<span style="font-family:Times; font-size:20px;">R</span>E wiki!
