@@ -1,5 +1,5 @@
 # COMPARE
-###### From GitHub wiki
+###### Made by GitHub Wiki
 <p>&nbsp;</p>
 
 An ultra-fast and precise software suite (pipeline) to analyze massive multiparametric flow cytometry data such as high-throughput screening (HTS), high-throughput flow cytometry (HTFC) and high-content microscopy screening (HCS/HCA). It can also be applied to mass cytometry and flow cytometry datasets to cluster samples with any number of markers.
@@ -11,7 +11,7 @@ Contents |
 |[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#installation) |
 |[4 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#references) |
 |[5 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#External-links) |
-|Modules<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>item2</li></ul> |
+|2 Modules<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li></ul> |
 
 ## Introduction
 Hi
