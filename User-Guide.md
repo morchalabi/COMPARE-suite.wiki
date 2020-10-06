@@ -6,11 +6,11 @@ An ultra-fast and precise software suite (pipeline) to analyze massive multipara
 
 Contents |
 ------------ |
-[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/Home/_edit#introduction) |
-[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/Home/_edit#modules) |
-[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/Home/_edit#installation) |
-[4 References](https://github.com/morchalabi/COMAPRE-suite/wiki/Home/_edit#references) |
-[5 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/Home/_edit#External-links) |
+[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#introduction) |
+[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#modules) |
+[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#installation) |
+[4 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#references) |
+[5 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#External-links) |
 
 ## Introduction
 Hi
