@@ -9,16 +9,21 @@ Contents |
 |[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction) |
 |[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li></ul> |
 |[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#installation) |
-|[3 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research) |
-|[4 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references) |
-|[5 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links) |
+|[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research) |
+|[5 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references) |
+|[6 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links) |
 
 
 ## Introduction
-Hi
+Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast and precise analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
 ## Modules
-Hi
+COMPARE is comprised of several modules for quality control, bias correction, similarity measurement, clustering, and visualization. As an example, Figure 1 shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example autofluorescence and carryover effect. In the bias correction module, the identified signal drift and cell numbers drift are corrected using regression analysis (Figure 1).
+
+Based on the similarity, COMPARE performs clustering using a weighted graph algorithm (Figure 1, Methods). Initially, all nodes (samples) are connected forming a complete weighted graph wherein weights represent similarity values measured. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from negative controls. After constructing a linked graph, clustering is tantamount to finding maximal cliques (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
+
+COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
+
 ### Overview
 Hi
 ### Spillover compensation
@@ -45,6 +50,9 @@ Hi
 
 ### Clustering
 To cluster samples we developed a graphical clustering algorithm in which initially all nodes (samples) are connected forming a weighted complete graph wherein edges represent similarity between nodes. This graph is then pruned to remove potential false positive edges for a given cutoff inferred from negative controls. The optimal cutoff turns out to be the minimum weight in the maximum spanning tree of negative control nodes. After pruning, some samples could be connected to negative controls (biologically inactive agents) and some could be disconnected from them (active agents). After constructing this graph, clustering is tantamount to finding maximal cliques among potent agents. In addition to maximal cliques, it also reports disconnected components known as communities (a clique is actually part of a community).
+
+## Current research
+Benchmarking tests show COMPARE can circumvent batch effects and perform a similarity analysis of 21 mass cytometry samples 20 times faster than other approaches. Applying COMPARE to high throughput flow cytometry, we effectively identify both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with severe batch effects in the raw data.
 
 ## Installation
 Hi
