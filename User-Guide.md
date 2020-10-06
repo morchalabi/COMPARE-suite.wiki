@@ -11,7 +11,7 @@ Contents |
 |[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#installation) |
 |[4 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#references) |
 |[5 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide/_edit#External-links) |
-|Modules<ul><li>[Overview](www.msn.com)</li><li>item2</li></ul> |
+|Modules<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>item2</li></ul> |
 
 ## Introduction
 Hi
