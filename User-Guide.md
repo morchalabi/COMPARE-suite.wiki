@@ -6,11 +6,11 @@ An ultra-fast and precise software suite (pipeline) to analyze massive multipara
 
 Contents |
 ------------ |
-|[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)
-|[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li></ul>
-[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#installation)
-[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)
-[5 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)
+|[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)|
+|[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ul><li>[Overview](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li></ul>|
+[3 Installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#installation)|
+[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
+[5 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)|
 [6 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links) |
 
 
