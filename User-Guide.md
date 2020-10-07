@@ -55,7 +55,6 @@ To cluster samples we developed a graphical clustering algorithm in which initia
 Benchmarking tests show COMPARE can circumvent batch effects and perform a similarity analysis of 21 mass cytometry samples 20 times faster than other approaches. Applying COMPARE to high throughput flow cytometry, we effectively identify both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with severe batch effects in the raw data.
 
 ## Installation
-![test](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/Hnet.com-image.gif)
 
 ## References
 Hi
