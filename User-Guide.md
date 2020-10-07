@@ -37,7 +37,7 @@ Blah blah
         $ Rscript run_1_overview.R 
 
     Minimum number of events/cells to process a fcs file was not passed in. Usage:
-    Rscript 1_overview.R \
+    Rscript run_1_overview.R \
     --min-events 1000
 
         $ Rscript run_1_overview.R --min-events 500
@@ -47,13 +47,19 @@ Blah blah
 ### Spillover compensation
 Hi
 
-    $ Rscript 2_spillover_compensation.R
-
+    $ Rscript run_2_spillover_compensation.R
 
 ### Signal drift correction
 Microplate heatmaps of MFIs come in handy in QC to reveal possible issues such as signal drift occurring during screening. However, as a typical heatmap has an equally spaced color palette, small but significant differences between wells are obscured and probably not visible. Therefore, we normalized the color palette by the distribution of MFIs. Also, before clustering, we removed outliers in negative controls that were different from others in terms of similarity values measured by COMPARE.
 
 Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
+
+`Rscript run_3_signal_drift_correction.R \
+-chnl 'SSC-H,VL1-H,VL6-H,BL1-H,BL3-H,BL5-H,RL1-H' \
+-correct TRUE \
+--fit-plot TRUE \
+--heat-plot TRUE`
+
 
 ### Cell viability correction
 The same approach as in signal drift correction is employed for correcting cell viability drift.
