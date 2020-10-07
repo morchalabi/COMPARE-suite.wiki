@@ -27,20 +27,20 @@ COMPARE carries out the analysis using parallel computing. Modules can also run 
 ### Overview
 Blah blah blah
 
-        $ pwd
+    $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMAPRE-suite/src
-        $ Rscript --version
+    $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
 
 Blah blah
 
-        $ Rscript run_1_overview.R 
+    $ Rscript run_1_overview.R 
 
     Minimum number of events/cells to process a fcs file was not passed in. Usage:
     Rscript run_1_overview.R \
     --min-events 1000
 
-        $ Rscript run_1_overview.R --min-events 500
+    $ Rscript run_1_overview.R --min-events 500
 
 ![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
 
@@ -54,32 +54,36 @@ Microplate heatmaps of MFIs come in handy in QC to reveal possible issues such a
 
 Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
-`Rscript run_3_signal_drift_correction.R \
--chnl 'SSC-H,VL1-H,VL6-H,BL1-H,BL3-H,BL5-H,RL1-H' \
--correct TRUE \
---fit-plot TRUE \
---heat-plot TRUE`
+    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL1-H,BL5-H,RL1-H' -correct TRUE --fit-plot TRUE --heat-plot TRUE
 
 
 ### Cell viability correction
 The same approach as in signal drift correction is employed for correcting cell viability drift.
+
+    $ Rscript run_4_viability_correction.R -correct TRUE --fit-plot TRUE --heat-plot TRUE
 
 ### Similarity matrix generator
 To measure similarity between two datasets, COMPARE divides each dimension into n subsets for each dataset individually. Therefore, a dataset with d dimensions (markers) will be gridded into at most nd spatial units called hypercubes. COMPARE grids only part of the space encompassing data points, avoiding empty regions. It then measures the ratio of data points for either dataset within each of the corresponding hypercubes. The difference between the two ratios is indicative of similarity within that relative spatial position represented by the hypercube. Similarity in exclusive hypercubes is considered 0. Averaging these differences across all hypercubes shows the amount of similarity between the two datasets.
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
+    $ Rscript run_5_similarity_matrix_generator.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -n 5 -cpu 3
+
 ### Similarity matrix heatmap
-hi
+
+    $ Rscript run_6_similarity_matrix_heatmap.R
 
 ### Negative control outlier detection
-Hi
+
+    $ Rscript run_7_negative_control_outlier_detector.R
 
 ### Clustering
 To cluster samples we developed a graphical clustering algorithm in which initially all nodes (samples) are connected forming a weighted complete graph wherein edges represent similarity between nodes. This graph is then pruned to remove potential false positive edges for a given cutoff inferred from negative controls. The optimal cutoff turns out to be the minimum weight in the maximum spanning tree of negative control nodes. After pruning, some samples could be connected to negative controls (biologically inactive agents) and some could be disconnected from them (active agents). After constructing this graph, clustering is tantamount to finding maximal cliques among potent agents. In addition to maximal cliques, it also reports disconnected components known as communities (a clique is actually part of a community).
 
+    $ Rscript run_8_clustering.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -nn 5
+
 ## Current research
-Benchmarking tests show COMPARE can circumvent batch effects and perform a similarity analysis of 21 mass cytometry samples 20 times faster than other approaches. Applying COMPARE to high throughput flow cytometry, we effectively identify both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with severe batch effects in the raw data.
+Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
 
 ## Installation
 
