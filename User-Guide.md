@@ -25,15 +25,28 @@ Based on the similarity, COMPARE performs clustering using a weighted graph algo
 COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
 
 ### Overview
+Blah blah blah
+
     $ pwd
-    /Users/bnk107/Documents/workspace/R/COMPARE-suite/src
+    /Users/bnk107/Documents/workspace/R/COMPARE-suite/src/functions
     $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
 
-![1_overview.R](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
+Blah blah
+
+    $ Rscript 1_overview.R
+    Minimum number of events/cells to process a fcs file was not passed in. Usage:
+    Rscript 1_overview.R \
+    --min-events 1000
+    $ Rscript 1_overview.R --min-events 500
+
+![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
 
 ### Spillover compensation
 Hi
+
+    $ Rscript 2_spillover_compensation.R
+
 
 ### Signal drift correction
 Microplate heatmaps of MFIs come in handy in QC to reveal possible issues such as signal drift occurring during screening. However, as a typical heatmap has an equally spaced color palette, small but significant differences between wells are obscured and probably not visible. Therefore, we normalized the color palette by the distribution of MFIs. Also, before clustering, we removed outliers in negative controls that were different from others in terms of similarity values measured by COMPARE.
