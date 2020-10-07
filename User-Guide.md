@@ -17,7 +17,7 @@ Contents |
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast and precise analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="2000" height="1359">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679.53">
 
 
 ## Modules
@@ -70,7 +70,7 @@ To measure similarity between two datasets, COMPARE divides each dimension into 
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869.56">
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -n 5 -cpu 3
 
