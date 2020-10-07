@@ -27,18 +27,20 @@ COMPARE carries out the analysis using parallel computing. Modules can also run 
 ### Overview
 Blah blah blah
 
-    $ pwd
-    /Users/bnk107/Documents/workspace/R/COMPARE-suite/src/functions
-    $ Rscript --version
+        $ pwd
+    /Users/bnk107/Documents/workspace/GitHub/COMAPRE-suite/src
+        $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
 
 Blah blah
 
-    $ Rscript 1_overview.R
+        $ Rscript run_1_overview.R 
+
     Minimum number of events/cells to process a fcs file was not passed in. Usage:
     Rscript 1_overview.R \
     --min-events 1000
-    $ Rscript 1_overview.R --min-events 500
+
+        $ Rscript run_1_overview.R --min-events 500
 
 ![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
 
