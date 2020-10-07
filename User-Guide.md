@@ -17,7 +17,8 @@ Contents |
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast and precise analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
-![pipeline](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png)
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="2000" height="1359">
+
 
 ## Modules
 COMPARE is comprised of several modules for quality control, bias correction, similarity measurement, clustering, and visualization. As an example, Figure 1 shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example autofluorescence and carryover effect. In the bias correction module, the identified signal drift and cell numbers drift are corrected using regression analysis (Figure 1).
@@ -68,6 +69,8 @@ The same approach as in signal drift correction is employed for correcting cell 
 To measure similarity between two datasets, COMPARE divides each dimension into n subsets for each dataset individually. Therefore, a dataset with d dimensions (markers) will be gridded into at most nd spatial units called hypercubes. COMPARE grids only part of the space encompassing data points, avoiding empty regions. It then measures the ratio of data points for either dataset within each of the corresponding hypercubes. The difference between the two ratios is indicative of similarity within that relative spatial position represented by the hypercube. Similarity in exclusive hypercubes is considered 0. Averaging these differences across all hypercubes shows the amount of similarity between the two datasets.
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
+
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869">
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -n 5 -cpu 3
 
