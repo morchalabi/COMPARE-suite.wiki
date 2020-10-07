@@ -25,7 +25,8 @@ Based on the similarity, COMPARE performs clustering using a weighted graph algo
 COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
 
 ### Overview
-Hi
+![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
+
 ### Spillover compensation
 Hi
 
