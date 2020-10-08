@@ -1,4 +1,4 @@
-# COMPARE
+# COMPARE-suite
 ###### Made by GitHub Wiki
 <p>&nbsp;</p>
 
