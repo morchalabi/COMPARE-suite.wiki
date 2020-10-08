@@ -97,7 +97,7 @@ COMPARE-suite is purely written in R and therefore doesn't need installation. Ho
         install.packages("BiocManager")
     BiocManager::install(version = "3.11")
 
-At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor, already installed on your machine, type in the commands:
+At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
 
     R.Version()
     BiocManager::version()
