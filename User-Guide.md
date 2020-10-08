@@ -94,7 +94,7 @@ HI
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
 
 ## Installation
-COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by starting R and entering the commands:
+COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
@@ -110,7 +110,7 @@ If you already have latest versions of R and Bioconductor, it is recommended to 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
 
-Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the _INSTALL.R_ script in _src_ to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked.
+Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the _INSTALL.R_ script in _src_ to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
 
     $ Rscript INSTALL.R 
 
