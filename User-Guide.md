@@ -88,7 +88,15 @@ To cluster samples we developed a graphical clustering algorithm in which initia
     $ Rscript run_8_clustering.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -nn 5
 
 ### GUI
-If it does not start, it could be due to the port used by the GUI blocked by your Firewall. Contact your system administrator for assistance.
+If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
+
+![GUI_start](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI.gif)
+
+<a href="https://www.amazon.com/Tell-Your-Time-Manage-Schedule-ebook/dp/B005F0H7BK/">
+<img src="https://amylynnandrews.com/wp-content/uploads/2019/02/TellYourTime_Cover_Revised.jpg" alt="Tell Your Time cover">
+</a>
+
+#<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="500" height="408.6649128576">
 
 ## Current research
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
@@ -112,7 +120,7 @@ If you already have latest versions of R and Bioconductor, it is recommended to 
 
 Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the _INSTALL.R_ script in _src_ to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
 
-    $ Rscript INSTALL.R 
+    $ Rscript INSTALL.R
 
 ## References
 Hi
