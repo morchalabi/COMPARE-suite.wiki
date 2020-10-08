@@ -88,7 +88,7 @@ To cluster samples we developed a graphical clustering algorithm in which initia
     $ Rscript run_8_clustering.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -nn 5
 
 ### GUI
-HI
+If it does not start, it could be due to the port used by the GUI blocked by your Firewall. Contact your system administrator for assistance.
 
 ## Current research
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
