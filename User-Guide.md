@@ -17,7 +17,7 @@ Contents |
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast and precise analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679.4975036238">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679">
 
 
 ## Modules
@@ -70,7 +70,7 @@ To measure similarity between two datasets, COMPARE divides each dimension into 
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869.0127077224">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869">
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -n 5 -cpu 3
 
@@ -89,7 +89,7 @@ To cluster samples we developed a graphical clustering algorithm in which initia
 
 ### GUI
 
-The modules explained above have been integrated into the COMPARE-suite's GUI. Check boxes related to steps you would like to run and set options accordingly. To start the GUI type in the command:
+The modules explained above have been integrated into the COMPARE-suite's GUI. Check boxes related to steps you would like to run and set options accordingly. When you hover the cursor over the items, the descriptions of them appear. To start the GUI, type in the command:
 
     $ Rscript COMPARE-suite.R
 
@@ -99,7 +99,7 @@ Since the GUI is a web application, you should copy-paste the IP:PORT address to
 
 Note **127.0.0.1:3354** in the address bar. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="817.3298257152">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="817">
 
 
 The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
