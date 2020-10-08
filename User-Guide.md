@@ -91,6 +91,18 @@ To cluster samples we developed a graphical clustering algorithm in which initia
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
 
 ## Installation
+First install the **latest** release of [R](https://cloud.r-project.org/){:target="_blank"}. Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/){:target="_blank"} by starting R and entering the commands:
+
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+        install.packages("BiocManager")
+    BiocManager::install(version = "3.11")
+
+At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor, already installed on your machine, type in the commands:
+
+    R.Version()
+    BiocManager::version()
+
+
 
 ## References
 Hi
