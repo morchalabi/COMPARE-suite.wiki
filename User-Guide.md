@@ -77,7 +77,7 @@ To measure similarity between two datasets, COMPARE divides each dimension into 
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="865">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'BL5-H,RL1-H,VL6-H' -n 3 -cpu 3
 
