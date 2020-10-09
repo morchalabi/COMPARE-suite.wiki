@@ -2,7 +2,7 @@
 ###### Made by GitHub Wiki
 <p>&nbsp;</p>
 
-An ultra-fast software suite (pipeline) to analyze massive multiparametric flow cytometry data such as [high-throughput screening](https://en.wikipedia.org/wiki/High-throughput_screening) (HTS), high-throughput flow cytometry (HTFC) and [high-content microscopy screening](https://en.wikipedia.org/wiki/High-content_screening)(HCS/HCA). It can also be applied to any tabular data files such as mass cytometry and flow cytometry screening to cluster samples (data files) with many markers (variables).
+An ultra-fast software suite (pipeline) to analyze massive multiparametric flow cytometry data such as [high-throughput screening](https://en.wikipedia.org/wiki/High-throughput_screening) (HTS), high-throughput flow cytometry (HTFC) and [high-content microscopy screening](https://en.wikipedia.org/wiki/High-content_screening)(HCS/HCA). It can also be applied to any tabular data files such as mass cytometry and flow cytometry data to cluster samples (data files) with numerous markers (variables).
 
 Equipped with multithreading for parallel computing, COMPARE-suite can process hundreds of samples containing millions of events in a few hours rather than days. It can run through a graphical user interface (GUI) on desktop machines or in command-line interface (CLI) on computer clusters.
 
