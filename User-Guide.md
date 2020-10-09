@@ -133,7 +133,7 @@ At the time of writing, the latest versions of R and bioconductor were 4.0.2 and
     R.Version()
     BiocManager::version()
 
-If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administer if it crashes all the time.
+If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
