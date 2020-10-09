@@ -84,6 +84,8 @@ To generate a similarity matrix of multiple input samples, COMPARE runs in paral
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
 
+At the top level, all the cells (table rows) are in the region number (RN) 0. First iteration divides the first dimension formed by CD1 marker into 3 (= n) subsets. Assuming left-first numbering rule, the RN column is dynamically updated (blue column) for each subset using some information such as current RN (grey column), current dimension and possible number of families and siblings behind. For instance, child node 12 has parent node 3, could have 2 siblings (node 6, node 9) and 2 families (parent 1, parent 2) behind, although children 11 and 9 were never born as shown by X. The final leaf numbers are the hypercubes (HCs). The corresponding grid on the biplot demonstrates that two regions devoid of data points have not been assigned any hypercube. The tree graph is just for better visualization and is not part of the implementation.
+
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'BL5-H,RL1-H,VL6-H' -n 3 -cpu 3
 
 ### Similarity matrix heatmap
