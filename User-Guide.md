@@ -53,7 +53,7 @@ The `pwd` command prints the current directory which is already **src** here. Fo
 The rest of the steps are run using the remaining fcs files.
 
 ### Spillover compensation
-If samples have been analyzed by a flow cytometer (a microplate-reader technology), due to technological limitations, spectra of different color lasers may overlap. This causes color-signal [spillovers](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) into unrelated channels measuring one specific color. In case the FCS files have not been compensated yet, providing the spillover matrix is embedded in them (FCS version 3+), this preliminary step applies the matrix to the channels. If you are sure that the FCS files **only** contain compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
+If samples have been analyzed by a flow cytometer (a microplate-reader technology), due to technological limitations, spectra of different color lasers may overlap. This causes color-signal [spillovers](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) into unrelated channels each measuring one specific color. In case the FCS files have not been compensated yet, providing the spillover matrix is embedded in them (FCS version 3+), this preliminary step applies the matrix to the channels. If you are sure that the FCS files **only** contain compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
 
     $ Rscript run_2_spillover_compensation.R
 
