@@ -2,7 +2,10 @@
 ###### Made by GitHub Wiki
 <p>&nbsp;</p>
 
-An ultra-fast and precise software suite (pipeline) to analyze massive multiparametric flow cytometry data such as high-throughput screening (HTS), high-throughput flow cytometry (HTFC) and high-content microscopy screening (HCS/HCA). It can also be applied to mass cytometry and flow cytometry datasets to cluster samples with any number of markers.
+An ultra-fast software suite (pipeline) to analyze massive multiparametric flow cytometry data such as [high-throughput screening](https://en.wikipedia.org/wiki/High-throughput_screening) (HTS), high-throughput flow cytometry (HTFC) and [high-content microscopy screening](https://en.wikipedia.org/wiki/High-content_screening)(HCS/HCA). It can also be applied to any tabular data files such as mass cytometry and flow cytometry screening to cluster samples (data files) with many markers (variables).
+
+Equipped with multithreading for parallel computing, COMPARE-suite can process hundreds of samples containing millions of events in a few hours rather than days. It can run through a graphical user interface (GUI) on desktop machines or in command-line interface (CLI) on computer clusters.
+
 
 Contents |
 ------------ |
@@ -14,7 +17,7 @@ Contents |
 |[6 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links)|
 
 ## Introduction
-Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast and precise analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
+Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679">
 
