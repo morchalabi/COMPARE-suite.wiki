@@ -18,7 +18,6 @@ Methodologies such as high content microscopy and HT flow cytometry have become 
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679">
 
-
 ## Modules
 COMPARE is comprised of several modules for quality control, bias correction, similarity measurement, clustering, and visualization. As an example, Figure 1 shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example autofluorescence and carryover effect. In the bias correction module, the identified signal drift and cell numbers drift are corrected using regression analysis.
 
@@ -26,7 +25,8 @@ Based on the similarity, COMPARE performs clustering using a weighted graph algo
 
 COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
 
-COMPARE-suite is organized into several folders including src which contains module scripts, data which contains data files and out which will contains read-outs. The 
+COMPARE-suite is organized into several folders including **src** which contains module scripts, **data** which contains data files and **out** which will contains read-outs. The data folder already contains sample files of an AML mouse model analyzed by high-throughput flow cytometry. The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files. While running COMPARE-suite through its GUI gives more versatility, the layout of the folders must not be changed in CLI mode.
+
 ### Overview
 This is the first step of the pipeline allowing the investigator to overlook the screening datasets. Using this module, one can sets the minimum number of live cells for a dataset (a sample file). Files with fewer cells or other problems, if any, are removed from **data** folder and placed into **REMOVED** folder.
 
@@ -43,7 +43,7 @@ Blah blah
     Rscript run_1_overview.R \
     --min-events 1000
 
-    $ Rscript run_1_overview.R --min-events 500
+    $ Rscript run_1_overview.R --min-events 1000
 
 ![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
 
@@ -57,7 +57,7 @@ Microplate heatmaps of MFIs come in handy in QC to reveal possible issues such a
 
 Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
-    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL1-H,BL5-H,RL1-H' -correct TRUE --fit-plot TRUE --heat-plot TRUE
+    $ Rscript run_3_signal_drift_correction.R -chnl 'BL5-H,RL1-H,VL6-H' -correct TRUE --fit-plot TRUE --heat-plot TRUE
 
 
 ### Cell viability correction
@@ -72,7 +72,7 @@ To generate a similarity matrix of multiple input samples, COMPARE runs in paral
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869">
 
-    $ Rscript run_5_similarity_matrix_generator.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -n 5 -cpu 3
+    $ Rscript run_5_similarity_matrix_generator.R -chnl 'BL5-H,RL1-H,VL6-H' -n 3 -cpu 3
 
 ### Similarity matrix heatmap
 
@@ -85,7 +85,7 @@ To generate a similarity matrix of multiple input samples, COMPARE runs in paral
 ### Clustering
 To cluster samples we developed a graphical clustering algorithm in which initially all nodes (samples) are connected forming a weighted complete graph wherein edges represent similarity between nodes. This graph is then pruned to remove potential false positive edges for a given cutoff inferred from negative controls. The optimal cutoff turns out to be the minimum weight in the maximum spanning tree of negative control nodes. After pruning, some samples could be connected to negative controls (biologically inactive agents) and some could be disconnected from them (active agents). After constructing this graph, clustering is tantamount to finding maximal cliques among potent agents. In addition to maximal cliques, it also reports disconnected components known as communities (a clique is actually part of a community).
 
-    $ Rscript run_8_clustering.R -chnl 'SSC-H,VL6-H,BL1-H,BL5-H,RL1-H' -nn 5
+    $ Rscript run_8_clustering.R -chnl 'BL5-H,RL1-H,VL6-H' -nn 5
 
 ### Read-outs
 
