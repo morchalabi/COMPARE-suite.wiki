@@ -28,17 +28,17 @@ Based on the similarity, COMPARE performs clustering using a weighted graph algo
 
 COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
 
-COMPARE-suite is organized into several folders including **src** which contains module scripts, **data** which contains data files and **out** which will contains read-outs. The data folder already contains sample files of an AML mouse model analyzed by high-throughput flow cytometry. The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files. While running COMPARE-suite through its GUI gives more versatility, the layout of the folders must not be changed in CLI mode.
+COMPARE-suite is organized into several folders including **src** which contains the module scripts, **data** which contains data files and **out** which will contain read-outs. The data folder already contains sample files of an acute myeloid leukemia (AML) mouse model analyzed by high-throughput flow cytometry. The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files. COMPARE-suite is a self-organized tool meaning while running COMPARE-suite through its GUI provides more flexibility, the layout of the folders **must** not be changed in CLI mode.
 
 ### Overview
-This is the first step of the pipeline allowing the investigator to overlook the screening datasets. Using this module, one can sets the minimum number of live cells for a dataset (a sample file). Files with fewer cells or other problems, if any, are removed from **data** folder and placed into **REMOVED** folder.
+This is a preliminary step of the pipeline allowing the investigator to overlook the well-being of the screening data files. Using this module, one can set the minimum number of live cells for a dataset (a sample file). Files with fewer cells or other issues, if any, are removed from **data** folder and placed into **REMOVED** folder for further consideration. To start this step in CLI, redirect current directory to the **src** subdirectory and make sure `Rscript` command is available in the terminal window.
 
     $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMAPRE-suite/src
     $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
 
-Blah blah
+The `pwd` command prints the current directory which is already **src** here. For Windows users, `cd` is equivalent to `pwd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.). Typing the command of each step with no option, if any, should print out its usage. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several fcs files should be moved to **REMOVED**.
 
     $ Rscript run_1_overview.R 
 
@@ -49,6 +49,8 @@ Blah blah
     $ Rscript run_1_overview.R --min-events 1000
 
 ![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
+
+Rest of the steps are run on the remaining fcs files.
 
 ### Spillover compensation
 Hi
