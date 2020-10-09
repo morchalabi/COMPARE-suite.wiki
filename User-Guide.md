@@ -19,7 +19,7 @@ Contents |
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available; however, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="679">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 
 ## Modules
 COMPARE is comprised of several modules for quality control, bias correction, similarity measurement, clustering, and visualization. As an example, Figure 1 shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example autofluorescence and carryover effect. In the bias correction module, the identified signal drift and cell numbers drift are corrected using regression analysis.
@@ -50,12 +50,14 @@ The `pwd` command prints the current directory which is already **src** here. Fo
 
 ![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
 
-Rest of the steps are run on the remaining fcs files.
+The rest of the steps are run using the remaining fcs files.
 
 ### Spillover compensation
-Hi
+If samples have been analyzed by a flow cytometer (a microplate-reader technology), due to technological limitations, spectra of different color lasers may overlap. This causes color-signal [spillovers](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) into unrelated channels measuring one specific color. In case the FCS files have not been compensated yet, providing the spillover matrix is embedded in them (FCS version 3+), this preliminary step applies the matrix to the channels. If you are sure that the FCS files **only** contain compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
 
     $ Rscript run_2_spillover_compensation.R
+
+Please note that the spillover matrix is computed by the plate reader and written to the FCS file. The FCS file normally contains only original uncompensated channel values unless the investigator has already applied the matrix to the channels and saved only the compensated values in the file. FCS file parsers like [FlowJo](https://www.flowjo.com/solutions/flowjo) or [FCS Express](https://denovosoftware.com/academic-research/) automatically apply the matrix before showing values. However, for downstream analyses like those carried out by by COMPARE-suite, this process must be done by the investigator using this step. Please also note that this module will modify FCS files by replacing the spillover matrix with the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix) and adding "compensated" postfix to the $FIL keyboard.
 
 ### Signal drift correction
 Microplate heatmaps of MFIs come in handy in QC to reveal possible issues such as signal drift occurring during screening. However, as a typical heatmap has an equally spaced color palette, small but significant differences between wells are obscured and probably not visible. Therefore, we normalized the color palette by the distribution of MFIs. Also, before clustering, we removed outliers in negative controls that were different from others in terms of similarity values measured by COMPARE.
@@ -75,7 +77,7 @@ To measure similarity between two datasets, COMPARE divides each dimension into 
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="869">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="865">
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'BL5-H,RL1-H,VL6-H' -n 3 -cpu 3
 
@@ -106,7 +108,7 @@ Since the GUI is a web application, you should copy-paste the IP:PORT address to
 
 Note **127.0.0.1:3354** in the address bar. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="817">
+<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="815">
 
 
 The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
