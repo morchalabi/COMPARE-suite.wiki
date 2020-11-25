@@ -126,7 +126,7 @@ To acquire the latest release of COMPARE-suite, download the zip file from [Rele
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
-    BiocManager::install(version = "3.11")
+    BiocManager::install(version = "3.12")
 
 At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
 
