@@ -130,7 +130,7 @@ To acquire the latest release of COMPARE-suite, download the zip file from [Rele
 
 At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
 
-    R.Version()
+    R.Version
     BiocManager::version()
 
 If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
