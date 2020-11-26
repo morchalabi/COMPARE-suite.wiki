@@ -10,9 +10,10 @@ Contents |
 |[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)</ol>|
 |[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>[Read-outs](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#read-outs)</li><li>[GUI](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#gui)</li></ol>|
 |[3 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
-|[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
-|[5 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)|
-|[6 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links)|
+|[4 Troubleshooting](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#troubleshooting)|
+|[5 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
+|[6 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)|
+|[7 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links)|
 
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available. However, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
@@ -141,6 +142,16 @@ If you already have latest versions of R and Bioconductor, it is recommended to 
 Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
 
     $ Rscript INSTALL.R
+
+## Troubleshooting
+Depending on the configuration of your OS, particularly Linux distributions, you may encounter problems when installing R packages. For example, if you have difficulties installing **inlmisc** R package, consider installing **gdal** and **geos** first. On CentOS Linux distribution, you may type in the following commands:
+
+    $ sudo yum install gdal.x86_64 gdal-devel.x86_64 gdal-libs.x86_64 
+    $ sudo yum install proj.x86_64 proj-devel.x86_64 
+    $ sudo yum install proj-epsg.x86_64 proj-nad.x86_64
+    $ sudo yum install geos geos-devel
+
+Please always Google these libraries to make sure you are installing the latest packages.
 
 ## References
 Hi
