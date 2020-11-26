@@ -63,6 +63,8 @@ Microplate heatmaps of median fluorescence intensities (MFIs) come in handy in Q
 
 Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
+<we removed all wells in plate 3 and columns 8-9 in plate 1 ending up with 465 wells in total>
+
 To invoke this module, type in the following command in which `-chnl` takes list of **channels** (**not** markers like CD16), `-correct` means whether or not to correct for this bias, and `--fit-plot` and `--heat-plot` plot regression plots and heatmaps respectively.
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'BL5-H,RL1-H,VL6-H' -correct TRUE --fit-plot TRUE --heat-plot TRUE
