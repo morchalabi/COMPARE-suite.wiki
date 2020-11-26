@@ -9,9 +9,9 @@ Contents |
 ------------ |
 |[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)</ol>|
 |[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>[Read-outs](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#read-outs)</li><li>[GUI](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#gui)</li></ol>|
-|[3 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
-|[4 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
-|[5 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
+|[3 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
+|[4 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
+|[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
 |[6 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)|
 |[7 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links)|
 
