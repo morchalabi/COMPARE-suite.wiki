@@ -39,7 +39,7 @@ Having successfully installed R and Bioconductor, you may now proceed with insta
 
     $ Rscript INSTALL.R
 
-[![Everything Is AWESOME](https://i9.ytimg.com/vi/Z_6LhY0r9-I/mqdefault.jpg?time=1608746700000&sqp=CMyNjv8F&rs=AOn4CLB9lli6buW3p81hpdjpnY0zullkAA)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
+[![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
 ## Modules
 COMPARE is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. As an example, figure below shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example, autofluorescence and carryover effect. In the bias correction module, the identified signal cell viability drifts are corrected using regression analysis.
