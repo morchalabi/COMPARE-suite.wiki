@@ -127,8 +127,6 @@ To cluster samples we developed a graphical clustering algorithm in which initia
 
     $ Rscript run_8_clustering.R -chnl 'BL5-H,RL1-H,VL6-H' -nn 5
 
-### Read-outs
-
 ### GUI
 
 The modules explained above have been integrated into the COMPARE-suite's GUI. Check boxes related to steps you would like to run and set options accordingly. When you hover the cursor over the items, the descriptions of them appear. To start the GUI, type in the command:
