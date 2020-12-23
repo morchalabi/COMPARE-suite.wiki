@@ -7,16 +7,16 @@ An ultra-fast software suite (pipeline) to analyze small to large scale multipar
 
 Contents |
 ------------ |
-|[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)</ol>|
-|[2 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
-|[3 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>[GUI](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#gui)</li></ol>|
-|[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
+|[1 Introduction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#introduction)</ol>|
+|[2 Acquisition and installation](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#acquisition-and-installation)|
+|[3 Modules](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#clustering)</li><li>[GUI](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#gui)</li></ol>|
+|[4 Current research](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#current-research)|
 |[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
 
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available. However, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 <p>&nbsp;</p>
 
 The online tutorial covers the same information as the manuals in addition to the different types of read-outs such as plots, tables, etc.
@@ -24,7 +24,7 @@ The online tutorial covers the same information as the manuals in addition to th
 [![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
 ## Acquisition and installation
-To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMAPRE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
+To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
@@ -57,7 +57,7 @@ COMPARE-suite is a self-organizing tool meaning it is organized into several fol
 This is a preliminary step of the pipeline allowing the investigator to take an overview of the screening data files. Using this module, one can set the minimum number of live cells for a data file (a sample file). Files with fewer cells or other issues, if any, are removed from **data** folder and placed into **REMOVED** folder as noise for further consideration. To start this step, first unzip the downloaded data and move all files (not the folder) to **data** subdirectory. Then, redirect current directory to the **src** subdirectory and make sure `Rscript` command is available in the terminal window:
 
     $ pwd
-    /Users/bnk107/Documents/workspace/GitHub/COMAPRE-suite/src
+    /Users/bnk107/Documents/workspace/GitHub/COMPARE-suite/src
     $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
 
@@ -72,7 +72,7 @@ The `pwd` command prints the current directory which is already **src** here. Fo
 
     $ Rscript run_1_import.R --min-events 1000 -inURL ../data
 
-![import](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/import.gif)
+![import](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/import.gif)
 
 The rest of the steps are run using the remaining fcs files.
 
@@ -96,7 +96,7 @@ To invoke this module, type in the following command in which `-chnl` takes list
 
 To see what your screening plates look like, first run the command by setting `-correct` to FALSE. Please note that like the previous module, this one also alters the FCS files (if -correct TRUE) and adds "corrected" postfix to $FIL. Matrices used to generate the plots are also output for custom plotting purposes.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/bias_correction.png" width="1000" height="701">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="701">
 
 ### Cell viability correction
 The same approach as in signal drift correction is employed for correcting cell viability drift.
@@ -108,7 +108,7 @@ To measure similarity between two datasets, COMPARE divides each dimension into 
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
 
 At the top level, all the cells (table rows) are in the region number (RN) 0. First iteration divides the first dimension formed by CD1 marker into 3 (= n) subsets. Assuming left-first numbering rule, the RN column is dynamically updated (blue column) for each subset using some information such as current RN (grey column), current dimension and possible number of families and siblings behind. For instance, child node 12 has parent node 3, could have 2 siblings (node 6, node 9) and 2 families (parent 1, parent 2) behind, although children 11 and 9 were never born as shown by X. The final leaf numbers are the hypercubes (HCs). The corresponding grid on the biplot demonstrates that two regions devoid of data points have not been assigned any hypercube. The tree graph is just for better visualization and is not part of the implementation.
 
@@ -135,11 +135,11 @@ The modules explained above have been integrated into the COMPARE-suite's GUI. C
 
 Since the GUI is a web application, you should copy-paste the IP:PORT address to which the web server is listening into a web browser like Firefox as shown below:
 
-![GUI_start](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI.gif)
+![GUI_start](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.gif)
 
 Note **127.0.0.1:3354** in the address bar. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
 
-<img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="810">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI_browser.png" width="1000" height="810">
 
 
 The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
