@@ -8,17 +8,38 @@ An ultra-fast software suite (pipeline) to analyze small to large scale multipar
 Contents |
 ------------ |
 |[1 Introduction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#introduction)</ol>|
-|[2 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>[Read-outs](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#read-outs)</li><li>[GUI](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#gui)</li></ol>|
-|[3 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
-|[4 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
+|[2 Acquisition and installation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#acquisition-and-installation)|
+|[3 Modules](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#overview)</li><li>[Spillover compensation](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#clustering)</li><li>[GUI](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#gui)</li></ol>|
+|[4 Current research](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#current-research)|
 |[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
-|[6 References](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#references)|
-|[7 External links](https://github.com/morchalabi/COMAPRE-suite/wiki/User-Guide#External-links)|
 
 ## Introduction
 Methodologies such as high content microscopy and HT flow cytometry have become more available. However, automated tools for analyzing the volume of data produced have not been readily available. Effective analysis of such datasets becomes the bottleneck and a limiting factor in generating unbiased interpretations of the results. Several existing methods could be adopted for fulfilling this goal, but since most of those methods are primarily designed for clustering cells within individual samples instead of clustering samples themselves, they suffer from several drawbacks. We introduce COMPARE for ultra-fast analysis of massive multidimensional screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE performs automatic and effective similarity comparisons for hundreds of wells (samples) and provides information about the treatment effect. In addition, COMPARE is equipped with a number of modules to remove intra- as well as inter-plate sources of bias from screening data.
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
+
+## Acquisition and installation
+To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMAPRE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
+
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+        install.packages("BiocManager")
+    BiocManager::install(version = "3.12")
+
+At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
+
+    R.Version
+    BiocManager::version()
+
+If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
+
+    update.packages(ask = FALSE)
+    BiocManager::install(ask = FALSE)
+
+Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
+
+    $ Rscript INSTALL.R
+
+![Tutorial](https://youtu.be/Z_6LhY0r9-I)
 
 ## Modules
 COMPARE is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. As an example, figure below shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example, autofluorescence and carryover effect. In the bias correction module, the identified signal cell viability drifts are corrected using regression analysis.
@@ -124,27 +145,6 @@ The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) 
 ## Current research
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
 
-## Acquisition and installation
-To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMAPRE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
-
-    if (!requireNamespace("BiocManager", quietly = TRUE))
-        install.packages("BiocManager")
-    BiocManager::install(version = "3.12")
-
-At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
-
-    R.Version
-    BiocManager::version()
-
-If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
-
-    update.packages(ask = FALSE)
-    BiocManager::install(ask = FALSE)
-
-Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
-
-    $ Rscript INSTALL.R
-
 ## Troubleshooting
 Depending on the configuration of your OS, particularly Linux distributions, you may encounter problems when installing R packages. For example, if you have difficulties installing **inlmisc** R package, consider installing **gdal** and **geos** first. On CentOS Linux distribution, you may type in the following commands:
 
@@ -154,7 +154,3 @@ Depending on the configuration of your OS, particularly Linux distributions, you
     $ sudo yum install geos geos-devel
 
 Please always Google these libraries to make sure you are installing the latest packages.
-
-## References
-Hi
-## EXternal links
