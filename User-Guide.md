@@ -18,6 +18,10 @@ Methodologies such as high content microscopy and HT flow cytometry have become 
 
 <img src="https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 
+The online tutorial covers the same information as the manuals in addition to the different types of read-outs such as plots, tables, etc.
+
+[![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
+
 ## Acquisition and installation
 To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMAPRE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
@@ -38,8 +42,6 @@ If you already have latest versions of R and Bioconductor, it is recommended to 
 Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
 
     $ Rscript INSTALL.R
-
-[![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
 ## Modules
 COMPARE is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. As an example, figure below shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example, autofluorescence and carryover effect. In the bias correction module, the identified signal cell viability drifts are corrected using regression analysis.
