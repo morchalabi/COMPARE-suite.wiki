@@ -63,12 +63,13 @@ The `pwd` command prints the current directory which is already **src** here. Fo
     $ Rscript run_1_import.R 
 
     Minimum number of events/cells to process a fcs file was not passed in. Usage:
-    Rscript run_1_overview.R \
-    --min-events 1000
+    Rscript run_1_import.R \
+    --min-events 1000 \
+    -inURL ../data
 
-    $ Rscript run_1_import.R --min-events 1000
+    $ Rscript run_1_import.R --min-events 1000 -inURL ../data
 
-![1_overview](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/1_overview.gif)
+![import](https://github.com/morchalabi/COMAPRE-suite/blob/dev/doc/import.gif)
 
 The rest of the steps are run using the remaining fcs files.
 
