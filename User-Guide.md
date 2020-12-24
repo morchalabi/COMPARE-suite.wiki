@@ -137,9 +137,9 @@ Since the GUI is a web application, you should copy-paste the IP:PORT address to
 
 ![GUI_start](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.gif)
 
-Note **127.0.0.1:3354** in the address bar. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
+Every time you run a web application, the web server may assign it a different port. Note **127.0.0.1:6708** in the address bar of the Firefox browser. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
 
-<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="800" height="647">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="600" height="485.25">
 
 The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
 
