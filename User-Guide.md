@@ -137,12 +137,12 @@ Since the GUI is a web application, you should copy-paste the IP:PORT address to
 
 ![GUI_start](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.gif)
 
-Every time you run a web application, the web server may assign it a different port. Note **127.0.0.1:6708** in the address bar of the Firefox browser. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
+Every time you run a web application, the web server may assign it a different port; note **127.0.0.1:6708** in the address bar of the Firefox browser. If the GUI doesn't start, it could be due to the firewall blocking the port. Contact your system administrator for assistance.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="600" height="485.25">
 <p>&nbsp;</p>
 
-The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
+The GUI can also run in [Rstudio](https://rstudio.com/products/rstudio/download/) which automatically uses its own integrated browser.
 
 ## Current research
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
