@@ -139,7 +139,7 @@ Since the GUI is a web application, you should copy-paste the IP:PORT address to
 
 Note **127.0.0.1:3354** in the address bar. If it does not start, it could be due to the firewall blocking the port used by the GUI. Contact your system administrator for assistance.
 
-<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="1000" height="810">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="800" height="647">
 
 The GUI can be run in [Rstudio](https://rstudio.com/products/rstudio/download/) as well which uses its own integrated web browser automatically.
 
