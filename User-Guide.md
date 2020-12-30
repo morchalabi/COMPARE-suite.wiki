@@ -74,7 +74,7 @@ Import is the first module of the suit. Its function is to discard broken files 
 
 All modules can be invoked by typing Rescript and then the name of the module. If we type such a command without arguments, we will see a full description of the command-line options, if any. The usage shows this module takes 2 arguments. `--min-events` specifies the minimum number of events (i.e., rows) a file needs to be valid. Use `-inURL` to redirect the module to read in data files from a different location than the data folder. If we don't use this argument, then by default the module looks for data files in the data folder.
 
-To start this [module](https://youtu.be/Z_6LhY0r9-I?t=456), first redirect current directory to the **src** subdirectory using `cd` command. To find out your current directory:
+To [start](https://youtu.be/Z_6LhY0r9-I?t=456) this module, first redirect current directory to the **src** subdirectory using `cd` command. To find out your current directory:
 
     $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMPARE-suite/src
