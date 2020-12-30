@@ -78,8 +78,7 @@ To start this [module](https://youtu.be/Z_6LhY0r9-I?t=456), first redirect curre
 
     $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMPARE-suite/src
-
-The `pwd` command prints the current directory which is already **src** here.`pwd` and `cd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.) are equivalent to `cd` in Windows. Also, in Windows, you need to use `\` instead of `/` for directory paths. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several fcs files should be moved to **REMOVED**.
+`pwd` command prints the current directory which is already **src** here.`pwd` and `cd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.) are equivalent to `cd` in Windows. Also, in Windows, you need to use `\` instead of `/` for directory paths. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several fcs files should be moved to **REMOVED**.
 
     $ Rscript run_1_import.R 
 
@@ -107,15 +106,24 @@ Microplate heatmaps of median fluorescence intensities (MFIs) come in handy in Q
 
 Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
-<we removed all wells in plate 3 and columns 8-9 in plate 1 ending up with 465 wells in total>
-
-To invoke this module, type in the following command in which `-chnl` takes list of **channels** (**not** markers like CD16), `-correct` means whether or not to correct for this bias, and `--fit-plot` and `--heat-plot` plot regression plots and heatmaps respectively.
-
-    $ Rscript run_3_signal_drift_correction.R -chnl 'BL5-H,RL1-H,VL6-H' -correct TRUE --fit-plot TRUE --heat-plot TRUE
-
-To see what your screening plates look like, first run the command by setting `-correct` to FALSE. Please note that like the previous module, this one also alters the FCS files (if -correct TRUE) and adds "corrected" postfix to $FIL. Matrices used to generate the plots are also output for custom plotting purposes.
-
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="701">
+<p>&nbsp;</p>
+
+The third module checks if the assay suffers from some sources of bias such as edge effect, signal drift, autofluorescence, bioluminescence, carryover effect and batch effect in favor of specific regions of the plates. However, this module only corrects the signal drift bias, as the other types should be experimentally avoided. This module has several arguments:
+`-chnl`: the list of channels as in the data entry of the FCS file or the columns in the csv/tsv files,
+`-correct`: if signal drift should be corrected. To reveal potential bias, we should set this argument to FALSE, because, initially, we don’t want to correct anything. Maybe correction is not necessary at all,
+`-drctn`: the direction of bias. Basically, we need to assume a direction for the bias, either column-wise or row-wise. Practically, we should try both the directions, but one at a time,
+`--fit-plot` and `--heat-plot`: if the regression plots and plate heatmaps should be output respectively.
+
+To [invoke](https://youtu.be/Z_6LhY0r9-I?t=775) this module to **reveal** any bias **column-wise**, type in the following command:
+
+    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H,BL1-H' -correct FALSE -drctn **column** --fit-plot TRUE --heat-plot TRUE
+
+After this run, we discarded wells in columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scraped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
+
+    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn **column** --fit-plot TRUE --heat-plot TRUE
+
+Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. Matrices used to generate the plots are also output for custom plotting purposes.
 
 ### Cell viability correction
 The same approach as in signal drift correction is employed for correcting cell viability drift.
