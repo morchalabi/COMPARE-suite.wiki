@@ -30,23 +30,23 @@ The online tutorial covers almost the same information as the manuals in additio
 [![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
 ## Acquisition and installation
-To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need installation. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
+To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need "installation" in its classical sense. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
     BiocManager::install(version = "3.12")
 
-At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.11 respectively. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
+At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.12 respectively. Replace "3.12" with the latest one. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
 
     R.Version
     BiocManager::version()
 
-If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the commands, and follow the questions possibly asked. You may skip over troublesome packages as they would not interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
+If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may refer to [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide/#troubleshooting) or need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
 
-Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no issue installing them. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command in **terminal**:
+Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no installation issues. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command below in **terminal**:
 
     $ Rscript INSTALL.R
 
