@@ -117,11 +117,11 @@ The third module checks if the assay suffers from some sources of bias such as e
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=775) this module to **reveal** any bias **column-wise**, type in the following command:
 
-    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H,BL1-H' -correct FALSE -drctn **column** --fit-plot TRUE --heat-plot TRUE
+    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H,BL1-H' -correct FALSE -drctn column --fit-plot TRUE --heat-plot TRUE
 
 After this run, we discarded wells in columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scraped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
 
-    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn **column** --fit-plot TRUE --heat-plot TRUE
+    $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
 Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. Matrices used to generate the plots are also output for custom plotting purposes.
 
