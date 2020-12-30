@@ -103,7 +103,7 @@ Please note that the spillover matrix is computed by the plate reader and writte
 
 ### Signal drift correction
 
-Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the protocol by which wells are processed, time may become a major concern so that specific wells may have lower or higher values than expected. To correct for this bias, COMPARE employs a two-step correction: intra-plate bias (signal drift) correction and inter-plate bias (batch effect) correction. For a given plate, COMPARE first fits a linear regression model and then vertically translates well values with respect to the learned line as it rotates to slope zero. After correcting for intra-plate bias, inter-plate bias is corrected by aligning medians of the plates, that is, translating to a common baseline.
+Signal drift and cell viability drift could be the main sources of bias within and across the plates of an assay. Depending on the protocol by which wells are processed, time may become a major concern so that specific wells may have lower or higher values than expected. To correct for these drifts, COMPARE employs a two-step correction: intra-plate drift correction and inter-plate drift (batch effect) correction. For a given plate, COMPARE first fits a linear regression model and then vertically translates well values with respect to the learned line as it rotates to slope zero. After correcting for the intra-plate bias, the inter-plate bias is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="701">
 <p>&nbsp;</p>
@@ -129,9 +129,10 @@ After this run, we discarded wells in columns 8-9 of plate 1 and the entire plat
 Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. It is worth mentioning that the randomization step in the experimental process in which chemical compounds are scattered over plates randomly is crucially important for being able to distinguish between noise (bias) and signal.
 
 ### Cell viability correction
-The same approach as in signal drift correction is employed for correcting cell viability drift.
 
-    $ Rscript run_4_viability_correction.R -correct TRUE --fit-plot TRUE --heat-plot TRUE
+The fourth module checks if the module suffers from the cell viability bias and corrects it, if so. Like the signal drift correction module, to reveal this type of bias, initially, we should set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, we initially need to assume a direction for the bias, either columnwise or rowwise. To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for correction column-wise:
+
+    $ Rscript run_4_viability_correction.R -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
 ### Similarity matrix generator
 
