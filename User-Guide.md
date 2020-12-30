@@ -41,7 +41,7 @@ If you already have the latest versions of R and Bioconductor, it is highly reco
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
 
-Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no installation issues. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type in the command below in **terminal**:
+Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no installation issues. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type the command below in **terminal**:
 
     $ Rscript INSTALL.R
 
