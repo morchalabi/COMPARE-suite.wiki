@@ -156,7 +156,7 @@ The GUI can also run in [Rstudio](https://rstudio.com/products/rstudio/download/
 Benchmarking tests show COMPARE can circumvent batch effect and perform a similarity analysis of 21 mass cytometry samples 20 times faster than adapted approaches. Applying COMPARE to high throughput flow cytometry, we effectively identified both striking and subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML) and an AML patient sample, as well as, identifying the drugs that cause the selective effects ultimately paving the way for exploring novel targeted ways to treat AML. Further applying COMPARE to retrospective clinical flow cytometry data from AML and myelodysplastic syndrome (MDS) patients, COMPARE was able to group the patients based on disease and clinical severity even with batch effects in the raw data.
 
 ## Troubleshooting
-Depending on the configuration of your OS, particularly Linux distributions, you may encounter problems when installing R packages. For example, if you have difficulties installing **inlmisc** R package, consider installing **gdal** and **geos** first. On CentOS Linux distribution, you may type in the following commands:
+Depending on the configuration of your OS, particularly Linux distributions, you may encounter problems when installing R packages. For example, if you have difficulties installing **inlmisc** R package, consider installing **gdal** and **geos** first. On Red Hat Enterprise Linux (often abbreviated to RHEL distribution), you may type in the following commands:
 
     $ sudo yum install gdal.x86_64 gdal-devel.x86_64 gdal-libs.x86_64 
     $ sudo yum install proj.x86_64 proj-devel.x86_64 
