@@ -2,7 +2,7 @@
 ###### Made by GitHub Wiki
 <p>&nbsp;</p>
 
-COMPARE-suite is an ultra-fast software suite (pipeline) to analyze small to large scale multiparametric screening. The suite consists of modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. Equipped with multithreading for parallel computing, COMPARE-suite can process hundreds of samples with numerous markers containing millions of events/cells in a few hours rather than days. It can run through a graphical user interface (GUI) on desktop machines or command-line interface (CLI) on computer clusters. It can process data output by any plate reader or screening technology such as mass cytometry and flow cytometry in both text or binary data format.
+COMPARE-suite is an ultra-fast software suite (pipeline) to analyze small to large scale multiparametric screening. The suite consists of modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. Equipped with multithreading for parallel computing, it can process hundreds of samples with numerous markers containing millions of events/cells in a few hours rather than days. It can run through a graphical user interface (GUI) on desktop machines or command-line interface (CLI) on computer clusters. It can process data output by any plate reader or screening technology such as mass cytometry and flow cytometry in both text or binary data format.
 
 The suite can effectively circumvent batch effect in multidimensional screening data while showing remarkably fast clustering of samples. COMPARE-suite is a useful tool for exploring complex multiparametric datasets like drug-dose responses in drug discovery and personalized medicine.
 
@@ -16,16 +16,16 @@ Contents |
 |[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
 
 ## Introduction
-Multiparametric phenotypic screening of cells, assessing for example their responses to small molecules or knockdown/knockout of specific genes, is a powerful approach to understanding cellular systems and identifying potential new therapeutic strategies. However, automated tools for analyzing similarities and differences between a large number of tested conditions have not been readily available. Methods designed for clustering cells cannot identify the differences between samples effectively. COMPARE-suite was developed for ultra-fast and robust analysis of multiparametric screening data. Applying a mass-aware gridding algorithm using hypercubes, COMPARE-suite performs automatic and effective similarity comparison for hundreds to thousands of tests and provides information about the treatment effect.
+Multiparametric phenotypic screening of cells, assessing for example their responses to small molecules or knockdown/knockout of specific genes, is a powerful approach to understanding cellular systems and identifying potential new therapeutic strategies. However, automated tools for analyzing similarities and differences between a large number of tested conditions have not been readily available. Methods designed for clustering cells cannot identify the differences between samples effectively. COMPARE-suite was developed for ultra-fast and robust analysis of multiparametric screening data. Applying a mass-aware gridding algorithm using hypercubes, it performs automatic and effective similarity comparison for hundreds to thousands of tests and provides information about the treatment effect.
 
-Benchmarking tests show that the suite can circumvent batch effects and perform a similarity analysis substantially faster than other available analysis tools. Applying it to high-throughput flow cytometry data (one of the most challenging and complex type of high-throughput data) showed that it is able to distinguish subtle phenotypic drug responses in a genetically engineered mouse model of acute myeloid leukemia (AML). The suite revealed groups of drugs with similar responses even though their mechanisms are distinct from each other. In another analysis, it effectively removed batch effects and effectively grouped samples from AML and myelodysplastic syndrome (MDS) patients using clinical flow cytometry data.
+Benchmarking tests show that the suite can circumvent batch effects and perform a similarity analysis substantially faster than other available analysis tools. Applying it to high-throughput flow cytometry screening data (one of the most challenging and complex type), it was able to distinguish subtle phenotypic drug responses in a human sample and a genetically engineered mouse model with acute myeloid leukemia (AML). It revealed groups of drugs with similar responses even though their mechanisms are distinct from each other. In another screening, COMPARE effectively removed batch effects and effectively grouped samples from AML and myelodysplastic syndrome (MDS) patients using clinical flow cytometry data.
 
-The suite consists of modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. This wiki page briefly introduces the modules and demonstrates how to run them.
+The suite consists of several modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. This wiki page briefly introduces the modules and demonstrates how to run them.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 <p>&nbsp;</p>
 
-The online tutorial covers the same information as the manuals in addition to the different types of read-outs such as plots, tables, etc.
+The online tutorial covers almost the same information as the manuals in addition to the different types of read-outs such as plots, tables, etc.
 
 [![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
