@@ -20,17 +20,12 @@ Multiparametric phenotypic screening of cells, assessing for example their respo
 
 Benchmarking tests show that the suite can circumvent batch effects and perform a similarity analysis substantially faster than other available analysis tools. Applying it to high-throughput flow cytometry screening data (one of the most challenging and complex type), it was able to distinguish subtle phenotypic drug responses in a human sample and a genetically engineered mouse model with acute myeloid leukemia (AML). It revealed groups of drugs with similar responses even though their mechanisms are distinct from each other. In another screening, COMPARE effectively removed batch effects and effectively grouped samples from AML and myelodysplastic syndrome (MDS) patients using clinical flow cytometry data.
 
-The suite consists of several modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. This wiki page briefly introduces the modules and demonstrates how to run them.
-
-<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
-<p>&nbsp;</p>
-
-The online tutorial covers almost the same information as the manuals in addition to the different types of read-outs such as plots, tables, etc.
+The suite consists of several modules for experiment quality control, bias correction, similarity measurement, clustering and visualization. This wiki page briefly introduces the modules and demonstrates how to run them. The [video tutorial](https://youtu.be/Z_6LhY0r9-I) covers almost the same information as the text manuals in addition to the different types of read-outs such as plots, tables, etc.
 
 [![Tutorial](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/thumbnail.png)](https://www.youtube.com/embed/Z_6LhY0r9-I "Tutorial")
 
 ## Acquisition and installation
-To acquire the latest release of COMPARE-suite, download the zip file from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need "installation" in its classical sense. However, it relies on some R packages that must be already installed on your machine. First, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
+To [acquire](https://youtu.be/Z_6LhY0r9-I) the latest release of COMPARE-suite, download one of the zip files from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need "installation" in its classical sense. However, it relies on some R packages that must be already installed on your machine. To [install](https://youtu.be/Z_6LhY0r9-I?t=289) the suite, first, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
@@ -41,7 +36,7 @@ At the time of writing, the latest versions of R and bioconductor were 4.0.2 and
     R.Version
     BiocManager::version()
 
-If you already have latest versions of R and Bioconductor, it is recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may refer to [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide/#troubleshooting) or need to contact your system administrator if it crashes all the time.
+If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may refer to [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide/#troubleshooting) or need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
@@ -50,14 +45,21 @@ Having successfully installed R and Bioconductor, you may now proceed with insta
 
     $ Rscript INSTALL.R
 
+COMPARE-suite is a self-organizing tool meaning that it has dedicated folders for input, output and source files. However, it is still possible to keep input data or readouts in different locations by redirecting the suit to them locations. The downloaded suite has three subfolders named **data**: containing the assay data files, **out**: containing the readouts of the suit after each step, and **src** which contains the source files. To run the suite, we need to run these modules individually staged 1 to 8.
+
+The suit needs an [annotation](https://youtu.be/Z_6LhY0r9-I?t=125) file complying with a specific layout. The annotation file provides the suite with enough information on the assay, such as how many plates there are, types of samples and their locations. You may find an example one in the data folder of the suite. If some of the columns are irrelevant to your assay just leave them blank (NA is also taken as blank) or populate them by something similar.
+
+The data needed to follow this tutorial can be [downloaded](https://www.youtube.com/watch?t=65&v=Z_6LhY0r9-I&feature=youtu.be&ab_channel=MorCh) from FLOWRepository with the repository ID [FR-FCM-Z357](https://flowrepository.org/id/FR-FCM-Z357). The data set contains the sample files of an AML mouse model analyzed with a high-throughput flow cytometer. The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files.
+
 ## Modules
-COMPARE is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. As an example, figure below shows steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as, autofluorescence, carryover effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even entire microtiter plates associated with wells affected by, for example, autofluorescence and carryover effect. In the bias correction module, the identified signal cell viability drifts are corrected using regression analysis.
+COMPARE-suite (for simplicity, COMPARE) is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. Figure below shows the steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as autofluorescence, bioluminescence, carryover effect, batch effect, edge effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even (microtiter) plates associated with worst affected wells. As the other sources bias are not usually possible to be removed _in silico_, in the bias correction module, only signal and cell viability drifts are corrected using regression analysis.
+
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
+<p>&nbsp;</p>
 
 Based on the similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a complete weighted graph wherein weights represent similarity values measured. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from negative controls. After constructing a linked graph, clustering is tantamount to finding maximal cliques (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
 
-COMPARE carries out the analysis using parallel computing. Modules can also run independently from each other so that the similarity and clustering modules of COMPARE may be applied autonomously to any tabular datasets such as flow and mass cytometry data.
-
-COMPARE-suite is a self-organizing tool meaning it is organized into several folders including **src** which contains the module scripts, **data** which contains data files and **out** which will contain read-outs. The data needed to follow this tutorial can be downloaded from FLOWRepository with the repository ID [FR-FCM-Z357](https://flowrepository.org/id/FR-FCM-Z357). The data set contains sample files of an acute myeloid leukemia (AML) mouse model analyzed by high-throughput flow cytometry. The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files.
+COMPARE-suite carries out the analysis using parallel computing. Modules can also run independently from each other. The similarity and clustering modules of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
 
 ### Import
 This is a preliminary step of the pipeline allowing the investigator to take an overview of the screening data files. Using this module, one can set the minimum number of live cells for a data file (a sample file). Files with fewer cells or other issues, if any, are removed from **data** folder and placed into **REMOVED** folder as noise for further consideration. To start this step, first unzip the downloaded data and move all files (not the folder) to **data** subdirectory. Then, redirect current directory to the **src** subdirectory and make sure `Rscript` command is available in the terminal window:
