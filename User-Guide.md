@@ -36,7 +36,7 @@ At the time of writing, the latest versions of R and bioconductor were 4.0.2 and
     R.Version
     BiocManager::version()
 
-If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may refer to [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting) or need to contact your system administrator if it crashes all the time.
+If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
@@ -44,6 +44,8 @@ If you already have the latest versions of R and Bioconductor, it is highly reco
 Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no installation issues. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type the command below in **terminal**:
 
     $ Rscript INSTALL.R
+
+To test if the installation went well, we may again source INSTALL.R. We expect to see all the packages being loaded successfully. If there are messages complaining some packages don’t exist, then you need to install those packages individually or reach out to your system administrator for assistance. Also please refer to the [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting) section.
 
 COMPARE-suite is a self-organizing tool meaning that it has dedicated folders for input, output and source files. However, it is still possible to keep input data or readouts in different locations by redirecting the suit to them locations. The downloaded suite has three subfolders named **data**: containing the assay data files, **out**: containing the readouts of the suit after each step, and **src** which contains the source files. To run the suite, we need to run these modules individually staged 1 to 8.
 
@@ -57,9 +59,9 @@ COMPARE-suite (for simplicity, COMPARE) is comprised of several modules for expe
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 <p>&nbsp;</p>
 
-Based on the similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a complete weighted graph wherein weights represent similarity values measured. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from negative controls. After constructing a linked graph, clustering is tantamount to finding maximal cliques (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
+Based on similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a complete weighted graph wherein weights represent similarity values measured. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from negative controls. After constructing a linked graph, clustering is tantamount to finding maximal cliques (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
 
-COMPARE-suite carries out the analysis using parallel computing. Modules can also run independently from each other. The similarity and clustering modules of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
+COMPARE carries out the analysis using parallel computing. The modules can also run independently from each other. The similarity and clustering [modules](https://github.com/morchalabi/compaRe) of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
 
 ### Import
 This is a preliminary step of the pipeline allowing the investigator to take an overview of the screening data files. Using this module, one can set the minimum number of live cells for a data file (a sample file). Files with fewer cells or other issues, if any, are removed from **data** folder and placed into **REMOVED** folder as noise for further consideration. To start this step, first unzip the downloaded data and move all files (not the folder) to **data** subdirectory. Then, redirect current directory to the **src** subdirectory and make sure `Rscript` command is available in the terminal window:
