@@ -130,7 +130,7 @@ Like the previous module, this one also, after correction, alters the FCS files 
 
 ### Cell viability correction
 
-The fourth module checks if the module suffers from the cell viability bias and corrects it, if so. Like the signal drift correction module, to reveal this type of bias, initially, we should set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, we initially need to assume a direction for the bias, either columnwise or rowwise. To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for correction column-wise:
+The fourth module checks if the module suffers from the cell viability bias and corrects it, if so. Like the signal drift correction module, to reveal this type of bias, we should initially set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, we initially need to assume a direction for the bias, either columnwise or rowwise. To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for correction column-wise:
 
     $ Rscript run_4_viability_correction.R -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
