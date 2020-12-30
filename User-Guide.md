@@ -102,17 +102,20 @@ The second module compensates for fluorescence spillover in fcs files if the pla
 Please note that the spillover matrix is computed by the plate reader and written to the FCS file. A FCS file normally contains only original uncompensated channel values unless the investigator has already applied the matrix to the channels and saved only the compensated values in the file. You might be tricked into thinking that your FCS files already contain compensated values when you open them in FCS file parsers such as [FlowJo](https://www.flowjo.com/solutions/flowjo) or [FCS Express](https://denovosoftware.com/academic-research/) which automatically apply the matrix before visualization. Therefore, for downstream analyses of FCS files like those carried out by by COMPARE-suite, this process must be done by the investigator using this module. Please also note that this module will **modify** FCS files by replacing the spillover matrix with the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix) and adding "compensated" postfix to the **$FIL** keyboard. Therefore, it is a good idea to keep a backup of your screening data.
 
 ### Signal drift correction
-Microplate heatmaps of median fluorescence intensities (MFIs) come in handy in QC to reveal possible issues such as signal drift occurring during screening. However, as a typical heatmap has an equally spaced color palette, small but significant differences between wells are obscured and probably not visible. Therefore, we normalized the color palette by the distribution of MFIs. Also, before clustering, we removed outliers in negative controls that were different from others in terms of similarity values measured by COMPARE-suite.
 
-Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the order and the protocol by which wells are aspirated by the plate reader, time may become a major concern so that some wells may have lower or higher MFIs than expected. To correct for this bias, we employed a two-step correction: intra-plate correction and inter-plate correction. For a given plate, we first fit a linear regression model and then vertically translate points (MFIs) with respect to the learned line as it rotates to slope zero. After correcting for intra-plate signal drift, inter-plate signal drift is corrected by aligning medians of the plates, that is, translating to a common baseline.
+Signal and cell viability drifts are two main sources of bias within and across plates. Depending on the protocol by which wells are processed, time may become a major concern so that specific wells may have lower or higher values than expected. To correct for this bias, COMPARE employs a two-step correction: intra-plate bias (signal drift) correction and inter-plate bias (batch effect) correction. For a given plate, COMPARE first fits a linear regression model and then vertically translates well values with respect to the learned line as it rotates to slope zero. After correcting for intra-plate bias, inter-plate bias is corrected by aligning medians of the plates, that is, translating to a common baseline.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="701">
 <p>&nbsp;</p>
 
-The third module checks if the assay suffers from some sources of bias such as edge effect, signal drift, autofluorescence, bioluminescence, carryover effect and batch effect in favor of specific regions of the plates. However, this module only corrects the signal drift bias, as the other types should be experimentally avoided. This module has several arguments:
-`-chnl`: the list of channels as in the data entry of the FCS file or the columns in the csv/tsv files,
-`-correct`: if signal drift should be corrected. To reveal potential bias, we should set this argument to FALSE, because, initially, we don’t want to correct anything. Maybe correction is not necessary at all,
-`-drctn`: the direction of bias. Basically, we need to assume a direction for the bias, either column-wise or row-wise. Practically, we should try both the directions, but one at a time,
+The third module checks if the assay suffers from some sources of bias such as edge effect, signal drift, autofluorescence, bioluminescence, carryover effect and batch effect in favor of specific regions of the plates. However, this module only corrects the signal drift bias and batch effect, as the other types should be experimentally avoided. This module has several arguments:
+
+`-chnl`: the list of channels as in the data entry of the FCS file or the columns in the csv/tsv files.
+
+`-correct`: if signal drift should be corrected. To reveal potential bias, it should be set to FALSE, because, initially, we don’t want to correct anything, maybe correction is not necessary at all.
+
+`-drctn`: the direction of bias, either `column` or `row`. Basically, we need to assume a direction for the bias, either column-wise or row-wise. Practically, we should try both the directions, but one at a time. COMPARE-suite only supports these two orthodox directions.
+
 `--fit-plot` and `--heat-plot`: if the regression plots and plate heatmaps should be output respectively.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=775) this module to **reveal** any bias **column-wise**, type in the following command:
@@ -123,7 +126,7 @@ After this run, we discarded wells in columns 8-9 of plate 1 and the entire plat
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
-Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. Matrices used to generate the plots are also output for custom plotting purposes.
+Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. It is worth mentioning that the randomization step in the experimental process in which chemical compounds are scattered over plates randomly is crucially important for being able to distinguish between noise (bias) and signal.
 
 ### Cell viability correction
 The same approach as in signal drift correction is employed for correcting cell viability drift.
@@ -131,6 +134,7 @@ The same approach as in signal drift correction is employed for correcting cell 
     $ Rscript run_4_viability_correction.R -correct TRUE --fit-plot TRUE --heat-plot TRUE
 
 ### Similarity matrix generator
+
 To measure similarity between two datasets, COMPARE divides each dimension into n subsets for each dataset individually. Therefore, a dataset with d dimensions (markers) will be gridded into at most n<sup>d</sup> spatial units called hypercubes. COMPARE grids only part of the space encompassing data points, avoiding empty regions. It then measures the ratio of data points for either dataset within each of the corresponding hypercubes. The difference between the two ratios is indicative of similarity within that relative spatial position represented by the hypercube. Similarity in exclusive hypercubes is considered 0. Averaging these differences across all hypercubes shows the amount of similarity between the two datasets.
 
 To generate a similarity matrix of multiple input samples, COMPARE runs in parallel. The similarity matrix could then be used for identifying clusters of samples such as drugs with similar dose responses. Since COMPARE forms hypercubes for two samples separately, two technical replicates suffering from batch effect or signal drift will still have 100% similarity. This makes COMPARE be able to measure the similarity even without using batch or signal drift correction.
