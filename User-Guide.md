@@ -36,6 +36,11 @@ At the time of writing, the latest versions of R and bioconductor were 4.0.2 and
     R.Version
     BiocManager::version()
 
+We also need to make sure `Rscript` command is available in the terminal window:
+
+    $ Rscript --version
+    R scripting front-end version 4.0.2 (2020-06-22)
+
 If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
@@ -64,14 +69,17 @@ Based on similarity, COMPARE performs clustering using a weighted graph algorith
 COMPARE carries out the analysis using parallel computing. The modules can also run independently from each other. The similarity and clustering [modules](https://github.com/morchalabi/compaRe) of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
 
 ### Import
-This is a preliminary step of the pipeline allowing the investigator to take an overview of the screening data files. Using this module, one can set the minimum number of live cells for a data file (a sample file). Files with fewer cells or other issues, if any, are removed from **data** folder and placed into **REMOVED** folder as noise for further consideration. To start this step, first unzip the downloaded data and move all files (not the folder) to **data** subdirectory. Then, redirect current directory to the **src** subdirectory and make sure `Rscript` command is available in the terminal window:
+
+Import is the first module of the suit. Its function is to discard broken files or those with too few events like cells or beads. It creates a folder called **REMOVED** and then moves undesirable files to it. This lets us later have a look at those files and delete them, if we wish. This module can import tab-delimited **tsv**, comma-delimited **csv** and **fcs** files. In case tsv and csv text files are input, they are coerced to binary fcs files for the sake of storage and programming.
+
+All modules can be invoked by typing Rescript and then the name of the module. If we type such a command without arguments, we will see a full description of the command-line options, if any. The usage shows this module takes 2 arguments. `--min-events` specifies the minimum number of events (i.e., rows) a file needs to be valid. Use `-inURL` to redirect the module to read in data files from a different location than the data folder. If we don't use this argument, then by default the module looks for data files in the data folder.
+
+To start this [module](https://youtu.be/Z_6LhY0r9-I?t=456), first redirect current directory to the **src** subdirectory using `cd` command. To find out your current directory:
 
     $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMPARE-suite/src
-    $ Rscript --version
-    R scripting front-end version 4.0.2 (2020-06-22)
 
-The `pwd` command prints the current directory which is already **src** here. For Windows users, `cd` is equivalent to `pwd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.). Typing the command of each step with no option, if any, should print out its usage. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several fcs files should be moved to **REMOVED**.
+The `pwd` command prints the current directory which is already **src** here.`pwd` and `cd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.) are equivalent to `cd` in Windows. Also, in Windows, you need to use `\` instead of `/` for directory paths. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several fcs files should be moved to **REMOVED**.
 
     $ Rscript run_1_import.R 
 
@@ -84,7 +92,7 @@ The `pwd` command prints the current directory which is already **src** here. Fo
 
 ![import](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/import.gif)
 
-The rest of the steps are run using the remaining fcs files.
+If any file’s been moved to REMOVED, the annotation file is updated to include information on valid files only. If the input data files are text files, you can now delete them along with those in RMEOVED.
 
 ### Spillover compensation
 If samples have been analyzed by a flow cytometer (a microplate-reader technology), due to technological limitations, spectra of different color lasers may overlap. This causes color-signal [spillovers](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) into unrelated channels each measuring one specific color. In case the FCS files have not been compensated yet, providing the spillover matrix is embedded in them (FCS version 3+), this preliminary step applies the matrix to the channels. If you are sure that the FCS files **only** contain compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
