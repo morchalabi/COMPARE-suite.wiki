@@ -135,7 +135,7 @@ Like the previous module, this one also, after correction, alters the FCS files 
 
 The fourth module checks if the module suffers from the cell viability bias and corrects it, if so. Like the signal drift correction module, to reveal this type of bias, we should initially set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, we initially need to assume a direction for the bias, either columnwise or rowwise.
 
-To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for correction column-wise:
+To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for column-wise correction:
 
     $ Rscript run_4_viability_correction.R -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
@@ -148,11 +148,13 @@ The algorithm is illustrated in the following figure. At the top level, all the 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
 <p>&nbsp;</p>
 
-The 5th module generates the similarity matrix. Like before it needs a channel list. Additionally, it needs `-n` which is a positive integer by which each dimension is divided. Try something between 3 to 5 to get the most out of your assay. In next the modules, it's explained how to figure out what is an appropriate `n`. Set it to 5 for this assay. `-cpu` argument specifies the number of CPU cores to run the module on in parallel. On a desktop machine with 4 cores, you may set it to 3, leaving at least one core free. But if you are on a computer server you can use many more CPU cores like 10, 20, 30 or something for this size of assay but always be careful with the available memory and consider that other folks may jump in to use the server. Depending on the size of the assay, number of CPU cores used, and the amount of memory available to the module, this process may take a while. But the good news is that since the modules are independent, you can run all those modules up to the 5th one on a desktop, and then continue on a server with many more cores and much more memory.
+The 5th module generates the similarity matrix. Like before it needs a channel list. Additionally, it needs `-n` which is a positive integer by which each dimension is divided. Try something between 3 to 5 to get the most out of your assay. In next the modules, it's explained how to figure out what is an appropriate `-n`. Set it to 5 for this assay. `-cpu` argument specifies the number of CPU cores to run the module on in parallel. On a desktop machine with 4 cores, you may set it to 3, leaving at least one core free. But if you are on a computer server you can use many more CPU cores like 10, 20, 30 or something for this size of assay but always be careful with the available memory and consider that other folks may jump in to use the server. Depending on the size of the assay, number of CPU cores used, and the amount of memory available to the module, this process may take a while. But the good news is that since the modules are independent, you can run all those modules up to the 5th one on a desktop, and then continue on a server with many more cores and much more memory.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2038) this module, issue the following command:
 
     $ Rscript run_5_similarity_matrix_generator.R -chnl 'VL6-H,BL5-H,RL1-H' -n 3 -cpu 3
+
+The similarity matrix is a huge matrix with over hundreds of thousands of elements. Each value is the amount of **spatial** similarity between a pair of samples. In general, the similarity between two samples can be measured from many aspects like across their dimension distributions, or even common sub-clusters. COMPARE measures spatial similarity meaning how much morphologically two things are similar in a high dimensional space. Speaking more about `-n`, consider two monozygotic twins. As we compare them across more features, they become less similar. This is what the n argument controls, the level of smoothing. Also, consider three samples A, B and C. It is possible while B is more similar to A across a subset of features, it turns out that B is more similar to C across another subset of features. So, by changing n, closely similar samples may change places. Regardless of its intermediate applications, the similarity matrix is ultimately intended for clustering.
 
 ### Similarity matrix heatmap
 
