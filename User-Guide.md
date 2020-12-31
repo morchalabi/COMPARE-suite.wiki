@@ -150,7 +150,7 @@ The algorithm is illustrated in the following figure. At the top level, all the 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/compare_algo.png" width="1000" height="860">
 <p>&nbsp;</p>
 
-The 5th module generates the similarity matrix. Like before it needs a channel list. Additionally, it needs `-n` which is a positive integer by which each dimension is divided. Try something between 3 to 5 to get the most out of your assay. In the last modules, it's explained how to figure out what an appropriate `-n` could be. Set it to 5 for this assay. `-cpu` argument specifies the number of CPU cores to run the module on in parallel. On a desktop machine with 4 cores, you may set it to 3, leaving at least one core free. But if you are on a computer server you can use many more CPU cores like 10, 20, 30 or something for this size of assay but always be careful with the available memory and consider that other folks may jump in to use the server. Depending on the size of the assay, number of CPU cores used, and the amount of memory available to the module, this process may take a while. But the good news is that since the modules are independent, you can run all the modules up to the 5th one on a desktop, and then continue on a server with many more cores and much more memory.
+The 5th module generates the similarity matrix. Like before it needs a channel list. Additionally, it needs `-n` which is a positive integer by which each dimension is divided. Try something between 3 to 5 to get the most out of your assay. In the last modules, it is explained how to figure out what an appropriate `-n` could be. Set it to 5 for this assay. `-cpu` argument specifies the number of CPU cores to run the module on in parallel. On a desktop machine with 4 cores, you may set it to 3, leaving at least one core free. But if you are on a computer server you can use many more CPU cores like 10, 20, 30 or something for this size of assay but always be careful with the available memory and consider that other folks may jump in to use the server. Depending on the size of the assay, number of CPU cores used, and the amount of memory available to the module, this process may take a while. But the good news is that since the modules are independent, you can run all the modules up to the 5th one on a desktop, and then continue on a server with many more cores and much more memory.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2038) this module, issue the following command:
 
@@ -162,13 +162,19 @@ The similarity matrix is a huge matrix with over hundreds of thousands of elemen
 
 The 6th module is an optional stage, and we may skip to the 7th one. This module generates a heatmap of the similarity matrix which comes in handy for finding [potent](https://en.wikipedia.org/wiki/Potency_(pharmacology)#:~:text=In%20the%20field%20of%20pharmacology,an%20effect%20of%20given%20intensity.) (active) and impotent (inactive) agents (samples) very quickly as well as gives an overview of the assay. The heatmap is normalized between -1 and 1 so that the highest similarity is 1 and the lowest one is -1 and then transformed by a [power function](https://en.wikipedia.org/wiki/Exponentiation#Power_functions) to emphasize the extremes of the dynamic range. The size and color of each ball represent the amount of similarity, blue: 1, red: -1. The focus of this heatmap is on the highest and lowest values and their neighboring ones not those between. Using this map, we may find hits (highly potent samples) in the top-left corner with agility, as the map is sorted into ascending order of total similarity score.
 
-To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module:
+To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module (no arguments needed):
 
     $ Rscript run_6_similarity_matrix_heatmap.R
 
 ### Negative control outlier detection
 
+Since the clustering module infers the similarity cutoff from the similarities between [negative controls](https://en.wikipedia.org/wiki/Scientific_control#Negative), possible outliers in the set of negative controls should be removed beforehand. This is what the 7th module assists with. Also be advised that if you have followed this tutorial using our assay data, there is no outliers among negative controls.
+
+To [run](https://youtu.be/Z_6LhY0r9-I?t=2546) the module (no arguments needed):
+
     $ Rscript run_7_negative_control_outlier_detector.R
+
+In the heatmap, outlier samples appear weakly similar to the rest of the ensemble, a property observed in outliers. Such samples should be removed at this point. To do that, simply delete their corresponding entries from the annotation file. You don’t need to touch the similarity matrix or delete the fcs files directly. In parentheses, if you have **enough** negative controls, for example in this assay [DMSO](https://en.wikipedia.org/wiki/Dimethyl_sulfoxide#:~:text=Dimethyl%20sulfoxide%20(DMSO)%20is%20an,a%20relatively%20high%20boiling%20point.) samples, **well spread** within and between the plates, one or two outliers wouldn’t really affect the inferred similarity threshold, because their effect would be basically manifested in the 3rd or 4th digit after the decimal point. The good practice, however, is to remove them to be on the safe side. This is because, in the clustering module, negative controls act like a magnet attracting impotent samples. So, if there are negative control outliers, they can falsely attract potent samples creating false negatives.
 
 ### Clustering
 
