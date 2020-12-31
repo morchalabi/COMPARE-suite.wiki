@@ -5,11 +5,11 @@ The suite can effectively circumvent batch effect in multidimensional screening 
 
 Contents |
 ------------ |
-|[1 Introduction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#introduction)</ol>|
-|[2 Acquisition and installation](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#acquisition-and-installation)|
-|[3 Modules](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#modules)<ol><li>[Import](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#import)</li><li>[Spillover compensation](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#clustering)</li><li>[GUI](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#gui)</li></ol>|
-|[4 Current research](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#current-research)|
-|[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting)|
+|[1 Introduction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#introduction)</ol>|
+|[2 Acquisition and installation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#acquisition-and-installation)|
+|[3 Modules](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#modules)<ol><li>[Import](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#import)</li><li>[Spillover compensation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#clustering)</li><li>[GUI](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#gui)</li></ol>|
+|[4 Current research](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#current-research)|
+|[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting)|
 
 ## Introduction
 
@@ -48,7 +48,7 @@ Having successfully installed R and Bioconductor, you may now proceed with insta
 
     $ Rscript INSTALL.R
 
-To test if the installation went well, we may again source INSTALL.R. We expect to see all the packages being loaded successfully. If there are messages complaining some packages don’t exist, then you need to install those packages individually or reach out to your system administrator for assistance. Also please refer to the [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/User-Guide#troubleshooting) section.
+To test if the installation went well, we may again source INSTALL.R. We expect to see all the packages being loaded successfully. If there are messages complaining some packages don’t exist, then you need to install those packages individually or reach out to your system administrator for assistance. Also please refer to the [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting) section.
 
 COMPARE-suite is a self-organizing tool meaning that it has dedicated folders for input, output and source files. However, it is still possible to keep input data or readouts in different locations by redirecting the suit to them locations. The downloaded suite has three subfolders named **data**: containing the assay data files, **out**: containing the readouts of the suit after each step, and **src** which contains the source files. To run the suite, we need to run these modules individually staged 1 to 8.
 
