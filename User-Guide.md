@@ -162,7 +162,7 @@ The similarity matrix is a huge matrix with over hundreds of thousands of elemen
 
 The 6th module is an optional stage, and we may skip to the 7th one. This module generates a heatmap of the similarity matrix which comes in handy for finding [potent](https://en.wikipedia.org/wiki/Potency_(pharmacology)#:~:text=In%20the%20field%20of%20pharmacology,an%20effect%20of%20given%20intensity.) (active) and impotent (inactive) agents (samples) very quickly as well as gives an overview of the assay. The heatmap is normalized between -1 and 1 so that the highest similarity is 1 and the lowest one is -1 and then transformed by a [power function](https://en.wikipedia.org/wiki/Exponentiation#Power_functions) to emphasize the extremes of the dynamic range. The size and color of each ball represent the amount of similarity, blue: 1, red: -1. The focus of this heatmap is on the highest and lowest values and their neighboring ones not those between. Using this map, we may find hits (highly potent samples) in the top-left corner with agility, as the map is sorted into ascending order of total similarity score.
 
-T [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module:
+To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module:
 
     $ Rscript run_6_similarity_matrix_heatmap.R
 
