@@ -8,8 +8,7 @@ Contents |
 |[1 Introduction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#introduction)</ol>|
 |[2 Acquisition and installation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#acquisition-and-installation)|
 |[3 Modules](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#modules)<ol><li>[Import](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#import)</li><li>[Spillover compensation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#clustering)</li><li>[GUI](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#gui)</li></ol>|
-|[4 Current research](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#current-research)|
-|[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting)|
+|[4 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting)|
 
 ## Introduction
 
