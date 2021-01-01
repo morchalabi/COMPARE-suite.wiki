@@ -191,6 +191,7 @@ Having clustered the samples, we can weigh up different choices for `-n` from th
 1. there are too many singleton clusters 
 1. all samples are within the control community, i.e. they all have been called impotent
 1. there is one or two very large community of potent samples
+
 In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice for `-n` should look like that of this assay.
 
 ## GUI
