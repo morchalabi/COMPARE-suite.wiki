@@ -23,61 +23,62 @@ The suite consists of several modules for experiment quality control, bias corre
 
 ## Acquisition and installation
 
-To [acquire](https://youtu.be/Z_6LhY0r9-I) the latest release of COMPARE-suite, download one of the zip files from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). COMPARE-suite is purely written in R and therefore doesn't need "installation" in its classical sense. However, it relies on some R packages that must be already installed on your machine. To [install](https://youtu.be/Z_6LhY0r9-I?t=289) the suite, first, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
+To [acquire](https://youtu.be/Z_6LhY0r9-I) the latest release of COMPARE-suite, download one of the zip files from [Releases](https://github.com/morchalabi/COMPARE-suite/releases/). The downloaded suite has three subfolders named **data**: containing the assay data files, **out**: containing the readouts of the suit after each step, and **src** which contains the module scripts. To run the suite, you need to run these modules individually staged 1 to 8. COMPARE-suite is a self-organizing application meaning that it has dedicated folders for input, output and source files. However, it is still possible to keep input data or readouts in different locations and redirect the suit to them locations.
+
+COMPARE-suite is purely written in R and therefore doesn't need "installation" in its classical sense. However, it relies on some R packages that must be already installed on your machine. To [install](https://youtu.be/Z_6LhY0r9-I?t=289) the suite, first, install the **latest** release of [R](https://cloud.r-project.org/). Then, get the **latest** version of [Bioconductor](https://www.bioconductor.org/install/) by **starting R** and entering the commands:
 
     if (!requireNamespace("BiocManager", quietly = TRUE))
         install.packages("BiocManager")
     BiocManager::install(version = "3.12")
 
-At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.12 respectively. Replace "3.12" with the latest one. To find out the latest versions of R and Bioconductor already installed on your machine, type in the commands:
+At the time of writing, the latest versions of R and bioconductor were 4.0.2 and 3.12 respectively. Replace "3.12" with the latest one. To find out the latest versions of R and Bioconductor already installed on your machine type in the commands:
 
     R.Version
     BiocManager::version()
 
-We also need to make sure `Rscript` command is available in the terminal window:
-
-    $ Rscript --version
-    R scripting front-end version 4.0.2 (2020-06-22)
-
-If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands, and follow the questions possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
+If you already have the latest versions of R and Bioconductor, it is highly recommended to update old packages. Type in the following commands and follow any question possibly asked. You may skip over troublesome packages as they won't probably interfere with COMPARE-suite's functionality. You may need to contact your system administrator if it crashes all the time.
 
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
 
-Having successfully installed R and Bioconductor, you may now proceed with installing packages COMPARE-suite relies on. As these are basically prevalent packages, there should be no installation issues. You may open the **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow questions possibly asked. Type the command below in **terminal**:
+You also need to make sure `Rscript` command is available in the **terminal** window (not R):
+
+    $ Rscript --version
+    R scripting front-end version 4.0.2 (2020-06-22)
+
+Having successfully installed R and Bioconductor, you may now proceed with installing the packages COMPARE-suite relies on. As these are basically prevalent ones, there should be no installation issues. You may open **INSTALL.R** script in **src** to check out the packages or even install them individually. Like before, make sure to follow any question possibly asked. Type the command below in **terminal** (not R):
 
     $ Rscript INSTALL.R
 
-To test if the installation went well, we may again source INSTALL.R. We expect to see all the packages being loaded successfully. If there are messages complaining some packages don’t exist, then you need to install those packages individually or reach out to your system administrator for assistance. Also please refer to the [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting) section.
+To test if the installation went well, you may again source INSTALL.R. We expect to see all the packages load successfully. If there are messages complaining that some packages don’t exist, then you need to install them individually or reach out to your system administrator for assistance. Also please refer to the [Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting) section.
 
-COMPARE-suite is a self-organizing tool meaning that it has dedicated folders for input, output and source files. However, it is still possible to keep input data or readouts in different locations by redirecting the suit to them locations. The downloaded suite has three subfolders named **data**: containing the assay data files, **out**: containing the readouts of the suit after each step, and **src** which contains the source files. To run the suite, we need to run these modules individually staged 1 to 8.
-
-The suit needs an [annotation](https://youtu.be/Z_6LhY0r9-I?t=125) file complying with a specific layout. The annotation file provides the suite with enough information on the assay, such as how many plates there are, types of samples and their locations. You may find an example one in the data folder of the suite. If some of the columns are irrelevant to your assay just leave them blank (NA is also taken as blank) or populate them by something similar.
+The suit needs an [annotation](https://youtu.be/Z_6LhY0r9-I?t=125) file complying with a specific layout. The annotation file provides the suite with enough information on the assay, such as how many plates there are, types of samples and their locations. You may find an example one in the data folder of the suite. If some of the columns are irrelevant to your assay, just leave them blank (NA is also taken as blank) or populate them by something similar.
 
 The data needed to follow this tutorial can be [downloaded](https://www.youtube.com/watch?t=65&v=Z_6LhY0r9-I&feature=youtu.be&ab_channel=MorCh) from FLOWRepository with the repository ID [FR-FCM-Z357](https://flowrepository.org/id/FR-FCM-Z357). The data set contains the sample files of an AML mouse model analyzed with a high-throughput flow cytometer (a plate reader technology). The files are in [Flow Cytometry Standard](https://en.wikipedia.org/wiki/Flow_Cytometry_Standard) (FCS) format. The investigator should replace these data files with their screening data files.
 
 ## Modules
 
-COMPARE-suite (for simplicity, COMPARE) is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. The figure below shows the steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as autofluorescence, bioluminescence, carryover effect, batch effect, edge effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even (microtiter) plates associated with worst affected wells. As the other sources bias are not usually possible to be removed _in silico_, in the bias correction module, only signal and cell viability drifts are corrected using regression analysis.
+COMPARE-suite (for simplicity, COMPARE) is comprised of several modules for experiment quality control (QC), bias correction, similarity measurement, clustering, and visualization. The figure below shows the steps in the downstream analysis of a high-throughput flow cytometry screening of mouse AML cells treated with hundreds of antineoplastic agents. During quality control, sources of bias and errors in high-throughput flow cytometry data such as autofluorescence, bioluminescence, carryover effect, batch effect, edge effect, drift in the marker fluorescence intensity signal (signal drift) and drift in the number of live cells (cell viability drift) are identified. A user at this point can decide to discard samples or even (microtiter) plates associated with worst affected wells. As the other sources of bias are not usually possible to be removed _in silico_, the bias correction modules correct for only signal and cell viability drifts (including the batch effect) using regression analysis.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/pipeline.png" width="1000" height="675">
 <p>&nbsp;</p>
 
-Based on similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a complete weighted graph wherein weights represent similarity values measured. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from negative controls. After constructing a linked graph, clustering is tantamount to finding maximal [cliques](https://en.wikipedia.org/wiki/Clique_(graph_theory)) (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
+Based on similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a weighted [complete graph](https://en.wikipedia.org/wiki/Complete_graph#:~:text=In%20the%20mathematical%20field%20of,(one%20in%20each%20direction).) wherein weights represent measured similarity values. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from [negative controls](https://en.wikipedia.org/wiki/Scientific_control#Negative). After constructing a linked graph, clustering is tantamount to finding maximal [cliques](https://en.wikipedia.org/wiki/Clique_(graph_theory)) (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
 
 COMPARE carries out the analysis using parallel computing. The modules can also run independently from each other. The similarity and clustering [modules](https://github.com/morchalabi/compaRe) of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
 
 ### Import
 
-Import is the first module of the suit. Its function is to discard broken files or those with too few events like cells or beads. It creates a folder called **REMOVED** and then moves undesirable files to it. This lets us later have a look at those files and delete them, if we wish. This module can import tab-delimited **tsv**, comma-delimited **csv** and **fcs** files. In case tsv and csv text files are input, they are coerced to binary FCS files for the sake of storage and programming.
+Import is the first module of the suit. Its function is to discard broken files or those with too few events like cells or beads. It creates a folder called **REMOVED** and then moves undesirable files to it. This lets you later have a look at those files and delete them, if you wish. This module can import tab-delimited **tsv**, comma-delimited **csv** and **fcs** files. In case tsv and csv text files are input, they are coerced to binary FCS files for the sake of storage and programming.
 
-All modules can be invoked by typing Rescript and then the name of the module. If we type such a command without arguments, we will see a full description of the command-line options, if any. The usage shows this module takes 2 arguments. `--min-events` specifies the minimum number of events (i.e., rows) a file needs to be valid. Use `-inURL` to redirect the module to read in data files from a different location than the data folder. If we don't use this argument, then by default the module looks for data files in the data folder.
+All modules can be invoked by typing `Rescript` and then the name of the module. If you type such a command with no argument, you will see the full description of the command-line options, if any. The usage shows this module takes 2 arguments. `--min-events` specifies the minimum number of events (rows) a file needs to be called valid. Use `-inURL` to redirect the module to read in data files from a different location than the data folder. If you don't use this argument, then by default the module looks for data files in the data folder.
 
-To [start](https://youtu.be/Z_6LhY0r9-I?t=456) this module, first redirect current directory to the **src** subdirectory using `cd` command. To find out your current directory:
+To [invoke](https://youtu.be/Z_6LhY0r9-I?t=456) this module, first redirect current directory to **src** folder using `cd` command. To find out your current directory type in:
 
     $ pwd
     /Users/bnk107/Documents/workspace/GitHub/COMPARE-suite/src
-`pwd` command prints the current directory which is already **src** here.`pwd` and `cd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.) are equivalent to `cd` in Windows. Also, in Windows, you need to use `\` instead of `/` for directory paths. Here for the AML mouse data, we set the minimum number of live cells to 1000. Several FCS files should be moved to **REMOVED**.
+
+`pwd` command prints the current directory which is already **src** here.`pwd` and `cd` on [POSIX systems](https://en.wikipedia.org/wiki/POSIX) (macOS, Linux, etc.) are equivalent to `cd` in Windows. Also, in Windows, you need to use `\` instead of `/` for directory paths. Here for the AML mouse assay, we set the minimum number of live cells to 1000. Several FCS files should be moved to **REMOVED**.
 
     $ Rscript run_1_import.R 
 
@@ -90,17 +91,17 @@ To [start](https://youtu.be/Z_6LhY0r9-I?t=456) this module, first redirect curre
 
 ![import](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/import.gif)
 
-If any file’s been moved to REMOVED, the annotation file is updated to include information on valid files only. If the input data files are text files, you can now delete them along with those in RMEOVED.
+If any file has been moved to REMOVED, the annotation file is updated to include information on valid files only. If the input data files are text files, you can now delete them along with those in RMEOVED.
 
 ### Spillover compensation
 
-The second module compensates for fluorescence spillover in FCS files if the plate reader was actually a high-throughput flow cytometer. In brief, in flow cytometry, spectra of different color lasers may overlap. This causes the colors to [spillover](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) into unrelated channels (detectors) each measuring one specific color. In case the FCS files have not been compensated yet, this preliminary step applies the matrix to the channels, provided the spillover matrix is embedded in them (FCS version 3+). If you are sure that the FCS files contain **only** compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
+The second module compensates for [fluorescence spillover](https://en.wikipedia.org/wiki/Compensation_(cytometry)#:~:text=fluorescein%20and%20rhodamine.-,Spillover,This%20is%20called%20a%20spillover.) in FCS files if the plate reader was actually a high-throughput flow cytometer. In brief, in flow cytometry, spectra of different color lasers may overlap. This causes the colors to spillover into unrelated channels (detectors) each measuring one specific color. In case the FCS files have not been compensated yet, this preliminary step applies the correction matrix called spillover matrix to the channels, provided the matrix is embedded in them (FCS version 3+). If you are sure that the FCS files contain **only** compensated channels, you may skip over this step, otherwise they **must** be compensated before moving forward.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=669) this module type in the following command; it doesn’t have specific arguments except for optional `-inURL` for redirecting it to the input files:
 
     $ Rscript run_2_spillover_compensation.R
 
-Please note that the spillover matrix is computed by the plate reader and written to the FCS file. A FCS file normally contains only original uncompensated channel values unless the investigator has already applied the matrix to the channels and saved only the compensated values in the file. You might be tricked into thinking that your FCS files already contain compensated values when you open them in FCS file parsers such as [FlowJo](https://www.flowjo.com/solutions/flowjo) or [FCS Express](https://denovosoftware.com/academic-research/) which automatically apply the matrix before visualization. Therefore, for downstream analyses of FCS files like those carried out by by COMPARE-suite, this process must be done by the investigator using this module. Please also note that this module will **modify** FCS files by replacing the spillover matrix with the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix) and adding "compensated" postfix to the **$FIL** keyboard. Therefore, it is a good idea to keep a backup of your screening data.
+Please note that the spillover matrix is computed by the plate reader and written to the FCS file. A FCS file normally contains only original uncompensated channel values unless the investigator has already applied the matrix to the channels and saved only the compensated values in the file. You might be tricked into thinking that your FCS files already contain compensated values when you open them in FCS file parsers such as [FlowJo](https://www.flowjo.com/solutions/flowjo) or [FCS Express](https://denovosoftware.com/academic-research/) which automatically apply the matrix before visualization. Therefore, for the downstream analyses of FCS files like those carried out by COMPARE, this process must be done by the investigator using this module. Please also note that this module will **modify** FCS files by replacing the spillover matrix with the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix) and adding "compensated" postfix to **$FIL** keyboard. Therefore, it is a good idea to keep a backup of your screening data.
 
 ### Signal drift correction
 
