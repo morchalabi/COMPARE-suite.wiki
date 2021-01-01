@@ -108,7 +108,7 @@ The third module checks if the assay suffers from some sources of bias such as e
 
 Signal drift and cell viability drift could be the main sources of bias within and across the plates of an assay. Depending on the protocol by which wells are processed, time may become a major concern so that specific wells may have lower or higher values than expected. To correct for these drifts, COMPARE employs a two-step correction: intra-plate drift correction and inter-plate drift (batch effect) correction. For a given plate, COMPARE first fits a linear regression model and then vertically translates well values with respect to the learned line as it rotates to slope zero. After correcting for the intra-plate bias, the inter-plate bias is corrected by aligning medians of the plates, that is, translating to a common baseline. The following figure shows signal (**a**) and cell viability drifts (**b**) in the mouse assay before and after correction.
 
-<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="690">
+<img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/bias_correction.png" width="1000" height="685">
 <p>&nbsp;</p>
 
 This module has several arguments:
