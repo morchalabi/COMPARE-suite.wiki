@@ -104,7 +104,7 @@ Please note that the spillover matrix is computed by the plate reader and writte
 
 ### Signal drift correction
 
-The third module checks if the assay suffers from some sources of bias such as edge effect, signal drift, autofluorescence, bioluminescence, carryover effect and batch effect in favor of specific regions of the plates. However, this module only corrects the signal drift bias and batch effect, as the other types should be experimentally avoided.
+The third module checks if the assay suffers from some sources of bias such as edge effect, signal drift, autofluorescence, bioluminescence, carryover effect and batch effect in favor of specific regions of the plates. However, this module only corrects the signal drift bias and batch effect, as the other types should be naturally avoided during an experiment.
 
 Signal drift and cell viability drift could be the main sources of bias within and across the plates of an assay. Depending on the protocol by which wells are processed, time may become a major concern so that specific wells may have lower or higher values than expected. To correct for these drifts, COMPARE employs a two-step correction: intra-plate drift correction and inter-plate drift (batch effect) correction. For a given plate, COMPARE first fits a linear regression model and then vertically translates well values with respect to the learned line as it rotates to slope zero. After correcting for the intra-plate bias, the inter-plate bias is corrected by aligning medians of the plates, that is, translating to a common baseline. The following figure shows signal (**a**) and cell viability drifts (**b**) in the mouse assay before and after correction.
 
@@ -113,11 +113,11 @@ Signal drift and cell viability drift could be the main sources of bias within a
 
 This module has several arguments:
 
-`-chnl`: the list of channels as in the data entry of the FCS file or the columns in the csv/tsv files.
+`-chnl`: the list of channels as in the data section of a FCS file or the columns of a csv/tsv file.
 
-`-correct`: if signal drift should be corrected. To reveal potential bias, it should be set to FALSE, because, initially, we don’t want to correct anything, maybe correction is not necessary at all.
+`-correct`: if signal drift should be corrected. To reveal potential bias (quality control mode), it should be set to FALSE, because, initially, we don’t want to correct anything, maybe correction is not necessary at all.
 
-`-drctn`: the direction of bias, either `column` or `row`. Basically, we need to assume a direction for the bias, either column-wise or row-wise. Practically, we should try both the directions, but one at a time. COMPARE supports only these two orthodox directions.
+`-drctn`: the direction of bias, either `column` or `row`. Basically, we need to assume a direction for the bias, either column-wise or row-wise. We should try both the directions, but one at a time. COMPARE supports **only** these two orthodox directions.
 
 `--fit-plot` and `--heat-plot`: if the regression plots and plate heatmaps should be output respectively.
 
@@ -125,15 +125,15 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=775) this module to **reveal** any bi
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H,BL1-H' -correct FALSE -drctn column --fit-plot TRUE --heat-plot TRUE
 
-After this run, we discarded wells in columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scraped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
+After this run, we discarded wells in the columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scraped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
-Like the previous module, this one also, after correction, alters the FCS files and adds "corrected" postfix to $FIL. It is worth mentioning that the randomization step in the experimental process in which chemical compounds are scattered over plates randomly is crucially important for being able to distinguish between noise (bias) and signal.
+Like the previous module, this one also alters the FCS files and adds "corrected" postfix to $FIL after correction. It is worth mentioning that the randomization step in the experimental process in which chemical compounds are scattered over plates randomly is crucially important for being able to distinguish between noise (bias) and signal (biological meaning).
 
 ### Cell viability correction
 
-The fourth module checks if the module suffers from the cell viability bias and corrects it, if so. Like the signal drift correction module, to reveal this type of bias, we should initially set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, we initially need to assume a direction for the bias, either columnwise or rowwise.
+The fourth module checks if the module suffers from the cell viability bias and corrects for it. Like the signal drift correction module, to reveal this type of bias, you should initially set `-correct` to FALSE. The argument list remains pretty much the same but with no channel list this time. Like before, you initially need to assume a direction for the bias, either column-wise or row-wise.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=1739) this module for column-wise correction:
 
