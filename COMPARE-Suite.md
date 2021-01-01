@@ -204,7 +204,7 @@ All the modules have been integrated into the COMPARE's GUI. Check boxes related
 
     $ Rscript COMPARE-suite.R
 
-Since the GUI is a [web application](https://en.wikipedia.org/wiki/Web_application#:~:text=A%20web%20application%20(or%20web,with%20an%20active%20internet%20connection.), you should copy-paste the IP:PORT address to which the web server is listening into a web browser like Firefox as shown below:
+Since the GUI is a [web application](https://en.wikipedia.org/wiki/Web_application#:~:text=A%20web%20application%20(or%20web,with%20an%20active%20internet%20connection.)), you should copy-paste the IP:PORT address to which the web server is listening into a web browser like Firefox as shown below:
 
 ![GUI_start](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.gif)
 
