@@ -158,7 +158,7 @@ The similarity matrix is a huge matrix with over hundreds of thousands of elemen
 
 ### Similarity matrix heatmap
 
-The 6th module is an optional stage, and we may skip to the 7th one. This module generates a heatmap of the similarity matrix which comes in handy for finding [potent](https://en.wikipedia.org/wiki/Potency_(pharmacology)#:~:text=In%20the%20field%20of%20pharmacology,an%20effect%20of%20given%20intensity.) (biologically active agents) and impotent samples (inactive agents) very quickly as well as gives an overview of the assay. The heatmap is normalized between -1 and 1 so that the highest similarity is 1 and the lowest one is -1 and then transformed by a [power function](https://en.wikipedia.org/wiki/Exponentiation#Power_functions) to emphasize the extremes of the dynamic range. The size and color of each ball represent the amount of similarity, blue: 1, red: -1. The focus of this heatmap is on the highest and lowest values and their neighboring ones not those between. Using this map, we may find hits (highly potent samples) in the top-left corner with agility, as the map is sorted into ascending order of total similarity score.
+The 6th module is an optional stage, and you may skip to the 7th one. This module generates a heatmap of the similarity matrix which comes in handy for finding [potent](https://en.wikipedia.org/wiki/Potency_(pharmacology)#:~:text=In%20the%20field%20of%20pharmacology,an%20effect%20of%20given%20intensity.) (biologically active agents) and impotent samples (inactive agents) very quickly as well as gives an overview of the assay. The heatmap is normalized between -1 and 1 so that the highest similarity is 1 and the lowest one is -1 and then transformed by a [power function](https://en.wikipedia.org/wiki/Exponentiation#Power_functions) to emphasize the extremes of the range. The size and color of each orb represent the amount of similarity, blue: 1, red: -1. The focus of this heatmap is on the highest and lowest values and their neighboring ones not those between. Using this map, you may find hits (highly potent samples) in the top-left corner with agility, as the map is sorted into ascending order of total similarity score.
 
 To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module (no arguments needed):
 
@@ -166,13 +166,13 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2433) this module (no arguments neede
 
 ### Negative control outlier detection
 
-Since the clustering module infers the similarity cutoff from the similarities between [negative controls](https://en.wikipedia.org/wiki/Scientific_control#Negative), possible outliers in the set of negative controls should be removed beforehand. This is what the 7th module assists with. Also be advised that if you have followed this tutorial using our assay data, there is no outliers among negative controls.
+Since the clustering module infers the similarity cutoff from the similarities between [negative controls](https://en.wikipedia.org/wiki/Scientific_control#Negative), possible outliers among the negative controls should be removed beforehand. This is what the 7th module assists with. Also be advised that if you have followed this tutorial using our assay data, there is no outliers among the negative controls.
 
 To [run](https://youtu.be/Z_6LhY0r9-I?t=2546) the module (no arguments needed):
 
     $ Rscript run_7_negative_control_outlier_detector.R
 
-In the heatmap, outlier samples appear weakly similar to the rest of the ensemble, a property observed in outliers. Such samples should be removed at this point. To do that, simply delete their corresponding entries from the annotation file. You don’t need to touch the similarity matrix or delete the fcs files directly. In parentheses, if you have **enough** negative controls, for example in this assay [DMSO](https://en.wikipedia.org/wiki/Dimethyl_sulfoxide#:~:text=Dimethyl%20sulfoxide%20(DMSO)%20is%20an,a%20relatively%20high%20boiling%20point.) samples, **well spread** within and between the plates, one or two outliers wouldn’t really affect the inferred similarity threshold, because their effect would be basically manifested in the 3rd or 4th digit after the decimal point. The good practice, however, is to remove them to be on the safe side. This is because, in the clustering module, negative controls act like a magnet attracting impotent samples. So, if there are negative control outliers, they can falsely attract potent samples creating false negatives.
+In the heatmap, outlier samples appear less similar to the rest of the ensemble, a property observed in outliers. Such samples should be removed at this point. To do that, simply delete their corresponding entries from the annotation file. You don’t need to modify the similarity matrix or delete the FCS files directly. In parentheses, if you have **enough** negative controls, for example in this assay [DMSO](https://en.wikipedia.org/wiki/Dimethyl_sulfoxide#:~:text=Dimethyl%20sulfoxide%20(DMSO)%20is%20an,a%20relatively%20high%20boiling%20point.) samples, **well spread** within and between the plates, one or two outliers wouldn’t really affect the inferred similarity threshold, because their effect would be basically manifested in the 3rd or 4th digit after the decimal point. The good practice, however, is to remove them to be on the safe side. This is because, in the clustering module, negative controls act like a magnet attracting impotent samples, so if there are negative control outliers, they can falsely attract potent samples creating false negatives.
 
 ### Clustering
 
@@ -186,11 +186,11 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2747) this module:
 
 `-nn` is actually the size of the local neighborhood (the number of neighboring points, here clusters) used for manifold approximation. Larger values result in more global views of the manifold, while smaller values result in more local data being preserved. The developers recommend values in the range 2 to 100. Like other 2D projectors, depending on the [perplexity](https://en.wikipedia.org/wiki/Perplexity) of the high-dimensional data, you may get a different dispersion map for the same call to UMAP. Therefore, you had better try different values for `-n`, several times each, to get a sufficiently **informative** map. In an informative map, you would be able to see different groups by coloring the clusters. These groups are mostly the identified communities the cliques come from. If you are not happy with the map, you can use the [Centroids.txt](https://youtu.be/Z_6LhY0r9-I?t=3511) file to generate your own map; you may get an idea from the corresponding [snippet (step 8)](https://github.com/morchalabi/COMPARE-suite/blob/master/src/functions/8_clustering.R) in the module's script.
 
-Having clustered the samples, we can weigh up different choices for `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative controls **less** similar to others:
+Having clustered the samples, you can weigh up different choices for `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative controls **less** similar to others:
 1. there are few clusters
 1. there are too many singleton clusters 
 1. all samples are within the control community, i.e. they all have been called impotent
-1. there is one or two very large community of potent samples
+1. there is one or two very large communities of potent samples
 
 In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice for `-n` should look like that of this assay.
 
