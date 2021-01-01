@@ -8,8 +8,8 @@ Contents |
 |[1 Introduction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#introduction)</ol>|
 |[2 Acquisition and installation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#acquisition-and-installation)|
 |[3 Modules](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#modules)<ol><li>[Import](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#import)</li><li>[Spillover compensation](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#spillover-compensation)</li><li>[Signal drift correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#signal-drift-correction)</li><li>[Cell viability correction](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#Cell-viability-correction)</li><li>[Similarity matrix generator](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-generator)</li><li>[Similarity matrix heatmap](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#similarity-matrix-heatmap)</li><li>[Negative control outlier detection](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#negative-control-outlier-detection)</li><li>[Clustering](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#clustering)</li></ol>|
-|[5 GUI](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#gui)|
-|[4 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting)|
+|[4 GUI](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#gui)|
+|[5 Troubleshooting](https://github.com/morchalabi/COMPARE-suite/wiki/COMPARE-Suite#troubleshooting)|
 
 ## Introduction
 
@@ -193,7 +193,7 @@ Having clustered the samples, we can weigh up different choices for `-n` from th
 1. there is one or two very large community of potent samples
 In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice for `-n` should look like that of this assay.
 
-### GUI
+## GUI
 
 All the modules have been integrated into the COMPARE's GUI. Check boxes related to the modules you would like to run and set their options accordingly. When you hover the cursor over the items, the descriptions of them appear. To start the GUI, type in the command:
 
@@ -211,6 +211,7 @@ Every time you run a web application, the web server may assign it a different I
 The GUI can also run in [Rstudio](https://rstudio.com/products/rstudio/download/) which automatically uses its own integrated browser.
 
 ## Troubleshooting
+
 Depending on the configuration of your OS, particularly Linux distributions, you may encounter problems when installing R packages. For example, if you have difficulties installing **inlmisc** R package, consider installing **gdal** and **geos** first. On Red Hat Enterprise Linux (often abbreviated to RHEL distribution), you may type in the following commands:
 
     $ sudo yum install gdal.x86_64 gdal-devel.x86_64 gdal-libs.x86_64 
