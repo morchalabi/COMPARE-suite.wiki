@@ -183,27 +183,26 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2747) this module:
 
     $ Rscript run_8_clustering.R -chnl 'VL6-H,BL5-H,RL1-H' -nn 1000
 
-`-nn` is actually the size of the local neighborhood (number of neighboring points, here clusters) used for manifold approximation. Larger values result in more global views of the manifold, while smaller values result in more local data being preserved. The developers recommend values in the range 2 to 100. Like other 2D projectors, depending on the [perplexity](https://en.wikipedia.org/wiki/Perplexity) of the high-dimensional data, you may get a different dispersion map for the same call to UMAP. Therefore, you had better try different values for `-n`, several times each, to get a sufficiently **informative** map. In an informative map, you would be able to see different groups by coloring the clusters. These groups are mostly the identified communities. In general, if you are not happy with the map, you can use the [Centroids.txt](https://youtu.be/Z_6LhY0r9-I?t=3511) file to generate your own map; you may get and idea from the corresponding snippet in the module's script.
+`-nn` is actually the size of the local neighborhood (the number of neighboring points, here clusters) used for manifold approximation. Larger values result in more global views of the manifold, while smaller values result in more local data being preserved. The developers recommend values in the range 2 to 100. Like other 2D projectors, depending on the [perplexity](https://en.wikipedia.org/wiki/Perplexity) of the high-dimensional data, you may get a different dispersion map for the same call to UMAP. Therefore, you had better try different values for `-n`, several times each, to get a sufficiently **informative** map. In an informative map, you would be able to see different groups by coloring the clusters. These groups are mostly the identified communities the cliques come from. If you are not happy with the map, you can use the [Centroids.txt](https://youtu.be/Z_6LhY0r9-I?t=3511) file to generate your own map; you may get an idea from the corresponding [snippet (step 8)](https://github.com/morchalabi/COMPARE-suite/blob/master/src/functions/8_clustering.R) in the module's script.
 
-Now, we can weigh up different choices for `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative control outliers:
+Having clustered the samples, we can weigh up different choices for `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative controls **less** similar to others:
 1. there are few clusters
 1. there are too many singleton clusters 
 1. all samples are within the control community, i.e. they all have been called impotent
 1. there is one or two very large community of potent samples
-
-In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice of `-n` should look like the one of this assay.
+In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice for `-n` should look like that of this assay.
 
 ### GUI
 
-The modules explained above have been integrated into the COMPARE-suite's GUI. Check boxes related to steps you would like to run and set options accordingly. When you hover the cursor over the items, the descriptions of them appear. To start the GUI, type in the command:
+All the modules have been integrated into the COMPARE's GUI. Check boxes related to the modules you would like to run and set their options accordingly. When you hover the cursor over the items, the descriptions of them appear. To start the GUI, type in the command:
 
     $ Rscript COMPARE-suite.R
 
-Since the GUI is a web application, you should copy-paste the IP:PORT address to which the web server is listening into a web browser like Firefox as shown below:
+Since the GUI is a [web application](https://en.wikipedia.org/wiki/Web_application#:~:text=A%20web%20application%20(or%20web,with%20an%20active%20internet%20connection.), you should copy-paste the IP:PORT address to which the web server is listening into a web browser like Firefox as shown below:
 
 ![GUI_start](https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.gif)
 
-Every time you run a web application, the web server may assign it a different port; note **127.0.0.1:6708** in the address bar of the Firefox browser. If the GUI doesn't start, it could be due to the firewall blocking the port. Contact your system administrator for assistance.
+Every time you run a web application, the web server may assign it a different IP:PORT; note **127.0.0.1:6708** in the address bar of the Firefox browser. If the GUI doesn't start, it could be due to the firewall blocking the port. Contact your system administrator for assistance.
 
 <img src="https://github.com/morchalabi/COMPARE-suite/blob/dev/doc/GUI.png" width="600" height="485.25">
 <p>&nbsp;</p>
