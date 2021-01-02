@@ -191,13 +191,13 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=2747) this module:
 
 `-nn` is actually the size of the local neighborhood (the number of neighboring points, here clusters) used for manifold approximation. Larger values result in more global views of the manifold, while smaller values result in more local data being preserved. The developers recommend values in the range 2 to 100. Like other 2D projectors, depending on the [perplexity](https://en.wikipedia.org/wiki/Perplexity) of the high-dimensional data, you may get a different dispersion map for the same call to UMAP. Therefore, you had better try different values for `-n`, several times each, to get a sufficiently **informative** map. In an informative map, you would be able to see different groups by coloring the clusters. These groups are mostly the identified communities the cliques come from. If you are not happy with the map, you can use the [Centroids.txt](https://youtu.be/Z_6LhY0r9-I?t=3511) file to generate your own map; you may get an idea from the corresponding [snippet (step 8)](https://github.com/morchalabi/COMPARE-suite/blob/master/src/functions/8_clustering.R) in the module's script.
 
-Having clustered the samples, you can weigh up different choices for `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative controls **less** similar to others:
+Having clustered the samples, you can weigh up different choices of `-n` from the 5th module. As a rule of thumb, if you experience one of the following events, you need to change `-n` and/or remove more negative controls **less** similar to others:
 1. there are few clusters
 1. there are too many singleton clusters 
 1. all samples are within the control community, i.e. they all have been called impotent
 1. there is one or two very large communities of potent samples
 
-In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice for `-n` should look like that of this assay.
+In general, a normal [sample graph](https://youtu.be/Z_6LhY0r9-I?t=3057) for a good choice of `-n` should look like that of this assay.
 
 ## GUI
 
