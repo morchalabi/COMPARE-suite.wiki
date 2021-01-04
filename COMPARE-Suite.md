@@ -38,7 +38,7 @@ If you already have the latest versions of R and Bioconductor, it is highly reco
     update.packages(ask = FALSE)
     BiocManager::install(ask = FALSE)
 
-You also need to make sure `Rscript` command is available in the **terminal** window (not R):
+You also need to make sure `Rscript` command is available in the command line. Open the **terminal** window (not R):
 
     $ Rscript --version
     R scripting front-end version 4.0.2 (2020-06-22)
