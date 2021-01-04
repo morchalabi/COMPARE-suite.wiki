@@ -62,7 +62,7 @@ COMPARE-suite (for simplicity, COMPARE) is comprised of several modules for expe
 
 Based on similarity, COMPARE performs clustering using a weighted graph algorithm. Initially, all nodes (samples) are connected forming a weighted [complete graph](https://en.wikipedia.org/wiki/Complete_graph#:~:text=In%20the%20mathematical%20field%20of,(one%20in%20each%20direction).) wherein weights represent measured similarity values. The graph is then pruned to remove potential false positive edges using a similarity threshold inferred automatically from [negative controls](https://en.wikipedia.org/wiki/Scientific_control#Negative). After constructing a linked graph, clustering is tantamount to finding maximal [cliques](https://en.wikipedia.org/wiki/Clique_(graph_theory)) (complete subgraphs that cannot be extended) each containing the treatments with similar responses. 
 
-COMPARE carries out the analysis using parallel computing. The modules can also run independently from each other. The similarity and clustering [modules](https://github.com/morchalabi/compaRe) of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
+COMPARE carries out the analysis using parallel computing. The modules can also run independently of each other. The similarity and clustering [modules](https://github.com/morchalabi/compaRe) of COMPARE may be applied autonomously to any relevant problem in [data mining](https://en.wikipedia.org/wiki/Data_mining) with tabular data (column: variable, row: observation).
 
 ### Import
 
