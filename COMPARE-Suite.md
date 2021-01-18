@@ -222,4 +222,4 @@ Depending on the configuration of your OS, particularly Linux distributions, you
     $ sudo yum install proj-epsg.x86_64 proj-nad.x86_64
     $ sudo yum install geos geos-devel
 
-Please always Google these libraries to make sure you are installing the latest packages.
+Please always Google these libraries to make sure you are installing the latest packages. Report any bug/issue on the [issue page](https://github.com/morchalabi/COMPARE-suite/issues).
