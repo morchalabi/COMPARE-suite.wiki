@@ -123,7 +123,7 @@ To [invoke](https://youtu.be/Z_6LhY0r9-I?t=775) this module to **reveal** any bi
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H,BL1-H' -correct FALSE -drctn column --fit-plot TRUE --heat-plot TRUE
 
-After this run, we discarded wells in the columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scraped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
+After this run, we discarded wells in the columns 8-9 of plate 1 and the entire plate 3 ending up with **465** wells in total. We also scrapped the **BL1-H** channel owing to its instability. Typing the same command with the modified channel list and `-correct TRUE` will correct the column-wise bias:
 
     $ Rscript run_3_signal_drift_correction.R -chnl 'VL6-H,BL5-H,RL1-H' -correct TRUE -drctn column --fit-plot TRUE --heat-plot TRUE
 
